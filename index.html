@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QYRAN — Ты говоришь, город видит · IT FEST 2026 Astana EXPO</title>
+<title>QYRAN — Зрение для тех, кто спасает · IT FEST 2026 Astana EXPO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,10 +14,11 @@
   --red:#ff3b30;
   --amber:#ffb020;
   --green:#22c55e;
+  --blue:#38bdf8;
   --ink:#f5f5f4;
   --mut:#a1a1aa;
   --bg:#06080c;
-  --card:rgba(16,20,29,.90);
+  --card:rgba(15,19,28,.90);
   --line:rgba(255,255,255,.13);
 }
 *{box-sizing:border-box}
@@ -30,16 +31,16 @@ body.nomap #map{
     repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),
     repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);
 }
-.maplibregl-ctrl-attrib{opacity:.28;font-size:10px}
-.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .75s ease}
-#shL{background:linear-gradient(90deg,rgba(6,8,12,.95) 0%,rgba(6,8,12,.78) 42%,rgba(6,8,12,.06) 74%)}
-#shF{background:rgba(6,8,12,.76);backdrop-filter:blur(2px)}
+.maplibregl-ctrl-attrib{opacity:.26;font-size:10px}
+.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
+#shL{background:linear-gradient(90deg,rgba(6,8,12,.96) 0%,rgba(6,8,12,.80) 44%,rgba(6,8,12,.08) 76%)}
+#shF{background:rgba(6,8,12,.78);backdrop-filter:blur(2px)}
 #shD{background:linear-gradient(90deg,rgba(6,8,12,.86) 0%,rgba(6,8,12,0) 44%)}
-#shC{background:radial-gradient(ellipse at center,rgba(6,8,12,.45) 0%,rgba(6,8,12,.94) 76%)}
+#shC{background:radial-gradient(ellipse at center,rgba(6,8,12,.42) 0%,rgba(6,8,12,.94) 76%)}
 .sh.on{opacity:1}
-#vign{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.80)}
+#vign{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.82)}
 
-/* Stories-style progress bar (matching QYRAN_pitch.pdf) */
+/* Top progress bar */
 #prog{position:absolute;top:16px;left:24px;right:24px;display:flex;gap:6px;z-index:30;pointer-events:none}
 #prog span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.17);overflow:hidden}
 #prog span i{display:block;height:100%;width:0;background:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1)}
@@ -49,34 +50,34 @@ body.nomap #map{
 #brand b{color:var(--red)}
 #pageN{position:absolute;top:32px;right:26px;z-index:30;font:600 12px/1 Inter,sans-serif;color:var(--mut);letter-spacing:1.2px;pointer-events:none}
 
-/* Subtle cinematic transition */
+/* Slides & transitions */
 #slides{position:absolute;inset:0;z-index:20;pointer-events:none}
 .slide{position:absolute;inset:0;display:none}
 .slide.on,.slide.out{display:block}
-.box{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(48vw,900px)}
-.slide.center .box{left:50%;transform:translate(-50%,-50%);width:min(88vw,1440px);text-align:center}
-.slide.out .inner{animation:outA .36s ease-in forwards}
+.box{position:absolute;left:5.5vw;top:50%;transform:translateY(-50%);width:min(49vw,920px)}
+.slide.center .box{left:50%;transform:translate(-50%,-50%);width:min(89vw,1460px);text-align:center}
+.slide.wide .box{left:50%;transform:translate(-50%,-50%);width:min(91vw,1560px);text-align:left}
+.slide.out .inner{animation:outA .34s ease-in forwards}
 @keyframes outA{to{opacity:0;transform:scale(.97) translateY(-16px);filter:blur(8px)}}
-.a{opacity:0;transform:translateY(24px);filter:blur(6px)}
-.slide.on .a,.slide.out .a{animation:inA .65s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 80ms + 80ms)}
+.a{opacity:0;transform:translateY(22px);filter:blur(6px)}
+.slide.on .a,.slide.out .a{animation:inA .62s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 75ms + 70ms)}
 @keyframes inA{to{opacity:1;transform:none;filter:none}}
-.f{display:none;opacity:0;transform:translateY(20px);filter:blur(6px)}
-.f.show{display:block;animation:inA .55s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 80ms)}
+.f{display:none;opacity:0;transform:translateY(18px);filter:blur(6px)}
+.f.show{display:block;animation:inA .52s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 75ms)}
 .f.show.flexrow{display:flex}
-.f.show.grid{display:grid}
-.gone{display:none!important}
+.f.show.badge{display:inline-block}
 body.instant .a,body.instant .f.show{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 body.instant .sh{transition:none!important}
 body.instant .hint{display:none!important}
 
-/* Typography — massive, crisp, readable from 30 meters */
-.kick{font:700 clamp(11px,.95vw,15px)/1.3 Inter,sans-serif;letter-spacing:3.2px;color:var(--red);text-transform:uppercase;margin-bottom:18px}
-h1{font:800 clamp(36px,4.6vw,84px)/1.03 Unbounded,Inter,sans-serif;margin:0 0 18px;letter-spacing:-1.2px}
-h2{font:700 clamp(24px,2.7vw,48px)/1.14 Unbounded,Inter,sans-serif;margin:16px 0 0;letter-spacing:-.5px}
+/* Cinema typography */
+.kick{font:700 clamp(11px,.92vw,14.5px)/1.3 Inter,sans-serif;letter-spacing:3.2px;color:var(--red);text-transform:uppercase;margin-bottom:16px}
+h1{font:800 clamp(34px,4.4vw,80px)/1.03 Unbounded,Inter,sans-serif;margin:0 0 16px;letter-spacing:-1.2px}
+h2{font:700 clamp(22px,2.4vw,44px)/1.14 Unbounded,Inter,sans-serif;margin:14px 0 0;letter-spacing:-.5px}
 .red{color:var(--red)}
 .amber{color:var(--amber)}
 .green{color:var(--green)}
-.sub{font:500 clamp(17px,1.5vw,27px)/1.4 Inter,sans-serif;color:#d4d4d8;margin:12px 0 0}
+.sub{font:500 clamp(16px,1.42vw,25px)/1.38 Inter,sans-serif;color:#d4d4d8;margin:10px 0 0}
 .logo{
   font:800 clamp(76px,12.5vw,224px)/.92 Unbounded,Inter,sans-serif;
   letter-spacing:clamp(4px,1.1vw,20px);
@@ -84,52 +85,90 @@ h2{font:700 clamp(24px,2.7vw,48px)/1.14 Unbounded,Inter,sans-serif;margin:16px 0
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 42px rgba(255,59,48,.34));
 }
-.tagline{font:700 clamp(22px,2.5vw,44px)/1.2 Unbounded,Inter,sans-serif;color:#fff;margin-top:22px;letter-spacing:-.5px}
-.hint{margin-top:46px;font:600 13px/1 Inter,sans-serif;color:var(--mut);letter-spacing:2.5px;text-transform:uppercase}
+.tagline{font:700 clamp(24px,2.7vw,48px)/1.18 Unbounded,Inter,sans-serif;color:#fff;margin-top:22px;letter-spacing:-.6px}
+.hint{margin-top:44px;font:600 13px/1 Inter,sans-serif;color:var(--mut);letter-spacing:2.5px;text-transform:uppercase}
 .slide.on .hint{animation:inA .7s forwards,blink 1.6s 1.2s infinite}
 @keyframes blink{50%{opacity:.28}}
 
-/* Hook radio bubble */
-.bubble{margin-top:24px;border:1px solid rgba(255,176,32,.35);background:rgba(13,17,25,.92);border-radius:16px;padding:18px 22px;max-width:720px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+/* Slide 02: Hook radio bubble */
+.bubble{margin-top:24px;border:1px solid rgba(255,176,32,.40);background:rgba(13,17,25,.93);border-radius:16px;padding:18px 22px;max-width:720px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .bubble .bh{font:700 12px/1 Inter,sans-serif;letter-spacing:2.2px;color:var(--amber);margin-bottom:10px;text-transform:uppercase}
-.bubble .bt{font:700 clamp(19px,1.75vw,31px)/1.32 Inter,sans-serif;color:#fff;min-height:1.35em}
+.bubble .bt{font:700 clamp(19px,1.72vw,30px)/1.32 Inter,sans-serif;color:#fff;min-height:1.35em}
 .bubble .bt::after{content:'▍';color:var(--red);animation:blink .8s infinite}
 body.instant .bubble .bt::after{display:none}
 .q{color:#fff;margin-top:26px}
 
-/* Causal chain (Slide 3) */
-.chain{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:38px 0 12px}
-.step{flex:1;max-width:290px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 20px;text-align:left}
-.step .sn{font:800 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--red);margin-bottom:10px}
-.step strong{display:block;font:700 clamp(18px,1.5vw,25px)/1.18 Unbounded,Inter,sans-serif;color:#fff}
-.step small{display:block;color:var(--mut);font:500 clamp(13px,1.05vw,16px)/1.35 Inter,sans-serif;margin-top:8px}
-.step.end{border-color:rgba(255,59,48,.6);background:rgba(48,14,16,.78)}
-.arr{align-self:center;font-size:clamp(20px,1.8vw,30px);color:var(--red);font-weight:700}
-.slam{font:800 clamp(30px,3.6vw,64px)/1.08 Unbounded,Inter,sans-serif;margin-top:34px}
+/* Slide 03: Problem chain (vertical tight steps + big disaster proof) */
+.pchain{display:flex;flex-direction:column;gap:12px;margin-top:22px;max-width:760px}
+.pstep{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:rgba(14,18,26,.92);border-radius:14px;padding:14px 18px}
+.pstep.end{border-color:rgba(255,59,48,.65);background:rgba(48,14,16,.84)}
+.pstep .pnum{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(255,59,48,.16);border:1px solid rgba(255,59,48,.45);color:var(--red);font:800 14px/40px Unbounded,Inter,sans-serif;text-align:center}
+.pstep strong{display:block;font:700 clamp(16px,1.35vw,22px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
+.pstep small{display:block;font:500 clamp(13px,1.02vw,16px)/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:3px}
+.disaster-bar{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:20px;padding:16px 22px;max-width:760px;border-radius:16px;border:1px solid rgba(255,59,48,.65);background:rgba(255,59,48,.14)}
+.disaster-bar b{font:800 clamp(28px,2.8vw,48px)/1 Unbounded,Inter,sans-serif;color:var(--red)}
+.disaster-bar span{font:600 clamp(14px,1.15vw,19px)/1.3 Inter,sans-serif;color:#fff}
 
-/* Stat pills (Slide 4) */
-.statrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid rgba(255,59,48,.48);border-radius:999px;background:rgba(16,20,29,.90);font:600 clamp(14px,1.15vw,19px)/1 Inter,sans-serif;color:#e4e4e7}
-.chip b{font:800 1.15em Unbounded,Inter,sans-serif;color:#fff}
-.chip.r b{color:var(--red)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
-
-/* Offer flow (Slide 5) */
+/* Slide 04: Offer flow */
 .flow{align-items:stretch;justify-content:center;gap:0;margin-top:36px}
-.node{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px 24px;flex:0 1 320px;text-align:left}
+.node{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px 24px;flex:0 1 330px;text-align:left}
 .node .tagn{font:800 11px/1 Inter,sans-serif;letter-spacing:2.2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
 .node span{display:block;font:700 clamp(18px,1.55vw,26px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
-.node small{display:block;color:var(--mut);font:500 clamp(13.5px,1.05vw,16.5px)/1.4 Inter,sans-serif;margin-top:8px}
+.node small{display:block;color:#d4d4d8;font:500 clamp(13.5px,1.05vw,16.5px)/1.38 Inter,sans-serif;margin-top:8px}
 .conn{width:clamp(24px,3.6vw,64px);flex:none;align-self:center;height:2px;background:linear-gradient(90deg,rgba(255,59,48,.25),rgba(255,59,48,.95));position:relative}
 .conn::after{content:'';position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:run 1.3s linear infinite}
 body.instant .conn::after{left:calc(50% - 6px);animation:none}
 @keyframes run{to{left:calc(100% - 12px)}}
-.badge{display:inline-block;margin-top:34px;padding:15px 34px;border-radius:999px;background:var(--red);color:#fff;font:800 clamp(16px,1.5vw,26px)/1 Unbounded,Inter,sans-serif;box-shadow:0 12px 36px rgba(255,59,48,.38)}
+.badge{display:inline-block;margin-top:32px;padding:15px 34px;border-radius:999px;background:var(--red);color:#fff;font:800 clamp(16px,1.45vw,24px)/1 Unbounded,Inter,sans-serif;box-shadow:0 12px 36px rgba(255,59,48,.38)}
 
-/* Big 4-KPI grid (Slide 7) */
-.kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px auto 0;max-width:1380px}
+/* Slide 05: Live Laptop Video Demo (Left commentary, Right laptop) */
+.demo-split{display:grid;grid-template-columns:minmax(310px,37%) minmax(0,63%);gap:36px;align-items:center}
+.demo-notes{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.dstep{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);background:rgba(15,19,28,.92);border-radius:14px;padding:13px 16px}
+.dstep.hi{border-color:rgba(255,59,48,.58);background:rgba(46,14,16,.72)}
+.dstep .dn{flex:none;font:800 12px/1 Unbounded,Inter,sans-serif;color:var(--red);padding-top:3px}
+.dstep strong{display:block;font:700 clamp(15px,1.2vw,19px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
+.dstep small{display:block;font:500 clamp(12.5px,.96vw,15px)/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:3px}
+
+/* Sleek dark MacBook frame */
+.laptop{position:relative;pointer-events:auto}
+.laptop-lid{
+  background:#111319;
+  border:2px solid #2e3445;
+  border-radius:20px 20px 8px 8px;
+  padding:14px 14px 12px;
+  box-shadow:0 32px 80px rgba(0,0,0,.78),0 0 60px rgba(255,59,48,.14);
+}
+.laptop-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 6px}
+.laptop-dots{display:flex;gap:6px}
+.laptop-dots i{width:9px;height:9px;border-radius:50%;background:#3f3f46}
+.laptop-dots i:first-child{background:#ff5f56}
+.laptop-dots i:nth-child(2){background:#ffbd2e}
+.laptop-dots i:nth-child(3){background:#27c93f}
+.laptop-url{font:600 11px/1 Inter,sans-serif;color:#a1a1aa;background:#0a0c10;border:1px solid #27272a;border-radius:999px;padding:5px 14px;letter-spacing:.4px}
+.laptop-live{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 Inter,sans-serif;color:#4ade80;letter-spacing:1.2px;text-transform:uppercase}
+.laptop-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.laptop-screen{position:relative;width:100%;aspect-ratio:16 / 10;border-radius:10px;overflow:hidden;background:#06080c;border:1px solid rgba(255,255,255,.1)}
+.laptop-screen video,.laptop-screen img.pdf-frame{width:100%;height:100%;object-fit:cover;display:block}
+.laptop-screen img.pdf-frame{display:none}
+body.instant .laptop-screen video{display:none}
+body.instant .laptop-screen img.pdf-frame{display:block}
+.laptop-base{
+  height:14px;width:106%;margin-left:-3%;
+  background:linear-gradient(180deg,#303748 0%,#181c26 100%);
+  border-radius:0 0 14px 14px;
+  box-shadow:0 16px 32px rgba(0,0,0,.6);
+  position:relative;
+}
+.laptop-base::after{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:110px;height:5px;border-radius:0 0 6px 6px;background:#0b0e14;
+}
+
+/* Slide 07: 4-KPI GPU Proof */
+.kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px auto 0;max-width:1380px}
 .kbox{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:24px 22px;text-align:left}
-.kbox.hi{border-color:rgba(255,59,48,.58);background:rgba(46,14,16,.76)}
+.kbox.hi{border-color:rgba(255,59,48,.60);background:rgba(46,14,16,.78)}
 .kbox small{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:12px}
 .kbox strong{display:block;font:800 clamp(26px,2.45vw,42px)/1.05 Unbounded,Inter,sans-serif;color:#fff;margin-bottom:10px;white-space:nowrap}
 .kbox strong.red{color:var(--red)}
@@ -140,51 +179,70 @@ body.instant .conn::after{left:calc(50% - 6px);animation:none}
 .repstrip b{color:var(--green)}
 .repstrip s{color:#f87171;text-decoration-color:rgba(248,113,113,.65)}
 
-/* 3-column big impact cards (Slides 8, 10, 11) */
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;text-align:left}
-.col{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:24px 24px;display:flex;flex-direction:column;justify-content:space-between}
-.col .n{font:800 12px/1 Inter,sans-serif;color:var(--red);letter-spacing:2.2px;text-transform:uppercase;margin-bottom:12px}
-.col .big{font:800 clamp(24px,2.4vw,42px)/1.05 Unbounded,Inter,sans-serif;color:#fff;margin-bottom:10px}
-.col .big.red{color:var(--red)}
-.col span{display:block;font:700 clamp(17px,1.45vw,24px)/1.22 Unbounded,Inter,sans-serif;color:#fff}
-.col small{display:block;color:#d4d4d8;font:500 clamp(13.5px,1.05vw,16.5px)/1.42 Inter,sans-serif;margin-top:10px}
-.col.now{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
-.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.badges span{border:1px solid rgba(255,176,32,.48);background:rgba(16,20,29,.88);color:var(--amber);border-radius:999px;padding:9px 18px;font:600 clamp(13px,1vw,16px)/1 Inter,sans-serif}
-.badges span.r{border-color:rgba(255,59,48,.58);color:#fecaca;background:rgba(255,59,48,.12)}
+/* Slide 08: Impact Before -> After table */
+table.impact{margin:28px auto 0;border-collapse:separate;border-spacing:0;width:min(88vw,1320px);background:rgba(14,18,26,.90);border:1px solid var(--line);border-radius:18px;overflow:hidden;font:600 clamp(14.5px,1.22vw,20px)/1.3 Inter,sans-serif}
+table.impact th,table.impact td{padding:18px 24px;border-bottom:1px solid var(--line);text-align:left}
+table.impact tr:last-child td{border-bottom:none}
+table.impact th{font:800 12px/1 Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+table.impact th.after{background:rgba(34,197,94,.16);color:var(--green)}
+table.impact td.dim{color:#9ca3af;font-weight:500}
+table.impact td.after{background:rgba(34,197,94,.10);color:#fff;font-weight:700}
+table.impact td.after b{color:var(--green)}
+.impact-foot{margin-top:24px;display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid rgba(34,197,94,.5);background:rgba(20,54,32,.48);font:700 clamp(14px,1.15vw,19px)/1.2 Inter,sans-serif;color:#dcfce7}
 
-/* Prize bar (Slide 11) */
-.prizebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;text-align:left;border:1px solid rgba(255,176,32,.42);background:rgba(28,22,12,.85);border-radius:16px;padding:18px 22px}
-.prizebar .ph{grid-column:1 / -1;font:700 12px/1 Inter,sans-serif;letter-spacing:2.4px;color:var(--amber);text-transform:uppercase;margin-bottom:4px}
-.prizebar div.pitem strong{display:block;font:800 clamp(18px,1.5vw,26px)/1.1 Unbounded,Inter,sans-serif;color:#fff}
-.prizebar div.pitem small{display:block;color:#d4d4d8;font:500 clamp(13px,1vw,15px)/1.35 Inter,sans-serif;margin-top:4px}
+/* Slide 09: Why Now (Yesterday vs 2026 rows) */
+.now-rows{display:flex;flex-direction:column;gap:14px;margin:28px auto 0;max-width:1320px;text-align:left}
+.nrow{display:grid;grid-template-columns:240px 1fr 48px 1.25fr;gap:16px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 24px}
+.nrow.hi{border-color:rgba(255,59,48,.62);background:rgba(46,14,16,.75)}
+.nrow .ntag{font:800 12px/1.25 Inter,sans-serif;letter-spacing:1.8px;color:var(--red);text-transform:uppercase}
+.nrow .ntag b{display:block;font:800 clamp(20px,1.7vw,28px)/1.1 Unbounded,Inter,sans-serif;color:#fff;letter-spacing:-.4px;margin-top:5px;text-transform:none}
+.nrow.hi .ntag b{color:var(--red)}
+.nrow .old{font:500 clamp(14px,1.1vw,18px)/1.35 Inter,sans-serif;color:#9ca3af}
+.nrow .old s{text-decoration-color:rgba(255,59,48,.7)}
+.nrow .midarr{text-align:center;font:800 24px/1 Inter,sans-serif;color:var(--red)}
+.nrow .newv{font:700 clamp(15px,1.2vw,20px)/1.35 Inter,sans-serif;color:#fff}
+.nrow .newv b{color:var(--amber)}
 
-/* Comparison table (Slide 9 — ultra-clean like QYRAN_pitch.pdf) */
-table.cmp{margin:30px auto 0;border-collapse:separate;border-spacing:0;font:600 clamp(15px,1.3vw,22px)/1.25 Inter,sans-serif;width:min(86vw,1220px);background:rgba(14,18,26,.88);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-table.cmp th,table.cmp td{padding:17px 24px;border-bottom:1px solid var(--line);text-align:left}
+/* Slide 10: Comparison table */
+table.cmp{margin:28px auto 0;border-collapse:separate;border-spacing:0;font:600 clamp(15px,1.25vw,21px)/1.25 Inter,sans-serif;width:min(86vw,1240px);background:rgba(14,18,26,.90);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table.cmp th,table.cmp td{padding:16px 22px;border-bottom:1px solid var(--line);text-align:left}
 table.cmp tr:last-child td{border-bottom:none}
 table.cmp th{color:var(--mut);font-weight:700;font-size:.72em;letter-spacing:1.6px;text-transform:uppercase}
 table.cmp td.q,table.cmp th.q{background:rgba(255,59,48,.16);color:#fff;font-weight:700}
 table.cmp th.q{color:var(--red);font:800 .92em Unbounded,Inter,sans-serif;letter-spacing:2px}
 table.cmp td.no{color:#71717a;font-weight:500}
 
-/* Team cards (Slide 12 — matching QYRAN_pitch.pdf Page 13) */
-.team-stack{display:flex;flex-direction:column;gap:14px;margin-top:24px;max-width:780px}
-.tcard{display:flex;align-items:center;gap:18px;border:1px solid var(--line);background:rgba(14,18,26,.94);border-radius:18px;padding:16px 20px}
-.tcard.lead{border-color:rgba(255,59,48,.52)}
-.tcard img.photo{width:84px;height:84px;border-radius:16px;object-fit:cover;border:2px solid var(--red);flex:none}
-.tcard .tname{font:700 22px/1.15 Unbounded,Inter,sans-serif;color:#fff}
-.tcard .trole{font:700 11.5px/1.3 Inter,sans-serif;letter-spacing:1.6px;color:var(--red);text-transform:uppercase;margin-top:4px}
-.tcard .tbio{font:500 14.5px/1.4 Inter,sans-serif;color:#d4d4d8;margin-top:6px}
-.tpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.tpills span{font:600 11px/1 Inter,sans-serif;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e4e4e7}
-.final-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;max-width:780px;border:1px solid rgba(255,59,48,.55);background:rgba(16,18,26,.96);border-radius:18px;padding:14px 20px}
-.final-bar .fquote{font:800 clamp(18px,1.55vw,25px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
-.final-bar .fsub{font:500 13.5px/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:5px}
-.qrs{display:flex;gap:12px;flex:none}
+/* Slide 11: 4 Domains + Prize bar */
+.dom4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px auto 0;max-width:1380px;text-align:left}
+.dcard{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 20px}
+.dcard.hi{border-color:rgba(255,59,48,.58)}
+.dcard .dn{font:800 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+.dcard strong{display:block;font:700 clamp(17px,1.35vw,23px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
+.dcard small{display:block;font:500 clamp(13px,1vw,15.5px)/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:8px}
+.prizebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px auto 0;max-width:1380px;text-align:left;border:1px solid rgba(255,176,32,.44);background:rgba(28,22,12,.86);border-radius:16px;padding:18px 22px}
+.prizebar .ph{grid-column:1 / -1;font:700 12px/1 Inter,sans-serif;letter-spacing:2.4px;color:var(--amber);text-transform:uppercase;margin-bottom:4px}
+.prizebar .pitem strong{display:block;font:800 clamp(18px,1.45vw,25px)/1.1 Unbounded,Inter,sans-serif;color:#fff}
+.prizebar .pitem small{display:block;color:#d4d4d8;font:500 clamp(13px,1vw,15px)/1.35 Inter,sans-serif;margin-top:4px}
+
+/* Slide 12: Why Us — Regalia + 2 Founders + Finale */
+.reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;max-width:790px}
+.reg{border:1px solid rgba(255,176,32,.36);background:rgba(22,20,16,.90);border-radius:14px;padding:11px 14px}
+.reg strong{display:block;font:700 14.5px/1.2 Unbounded,Inter,sans-serif;color:var(--amber)}
+.reg small{display:block;font:500 12.5px/1.35 Inter,sans-serif;color:#e4e4e7;margin-top:3px}
+.team-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;max-width:790px}
+.tcard{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:rgba(14,18,26,.94);border-radius:16px;padding:13px 15px}
+.tcard.lead{border-color:rgba(255,59,48,.56)}
+.tcard img.photo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid var(--red);flex:none}
+.tcard .tname{font:700 16.5px/1.15 Unbounded,Inter,sans-serif;color:#fff}
+.tcard .trole{font:700 10.5px/1.3 Inter,sans-serif;letter-spacing:1.4px;color:var(--red);text-transform:uppercase;margin-top:3px}
+.tcard .tbio{font:500 12.5px/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:4px}
+.final-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;max-width:790px;border:1px solid rgba(255,59,48,.58);background:rgba(16,18,26,.96);border-radius:16px;padding:12px 18px}
+.final-bar .fquote{font:800 clamp(17px,1.35vw,22px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
+.final-bar .fsub{font:500 13px/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:4px}
+.qrs{display:flex;gap:10px;flex:none}
 .qrs figure{margin:0;text-align:center}
-.qrs img{width:64px;height:64px;background:#fff;padding:3px;border-radius:8px;display:block}
-.qrs figcaption{font:600 10px/1.2 Inter,sans-serif;color:var(--mut);margin-top:4px}
+.qrs img{width:58px;height:58px;background:#fff;padding:3px;border-radius:8px;display:block}
+.qrs figcaption{font:600 9.5px/1.2 Inter,sans-serif;color:var(--mut);margin-top:3px}
 
 /* Map markers & HUD (Slide 6) */
 .inc{position:relative;width:22px;height:22px;cursor:pointer}
@@ -245,19 +303,19 @@ body.instant .inc .pulse{animation:none;transform:scale(1.8);opacity:.35}
 
   <div id="slides">
 
-    <!-- 01 · ОБЛОЖКА -->
-    <section class="slide center" data-shade="C" data-notes="0:00–0:15 | Пауза 1 сек. Без слов 'я студент'. 'Меня зовут Ералы Абуталифулы. Это QYRAN. Ты говоришь — город видит.' Сразу клик на Слайд 02.">
+    <!-- 01 · ОБЛОЖКА И ФИЛОСОФИЯ -->
+    <section class="slide center" data-shade="C" data-notes="0:00–0:15 | Пауза 1 сек. 'Қыран — это беркут, зрение с высоты. Я Ералы Абуталифулы. Это QYRAN — зрение для тех, кто спасает. Когда секунды решают жизнь — ни один голос не утонет в шуме.'">
       <div class="box"><div class="inner">
         <div class="a kick" style="--d:0">IT FEST 2026 · ASTANA EXPO · STARTUP BATTLE</div>
         <div class="a logo" style="--d:1">QYRAN</div>
-        <div class="a tagline" style="--d:3">Ты говоришь — <span class="red">город видит.</span></div>
-        <div class="a sub" style="--d:4">Суверенный ИИ для 112, ДЧС и ситуационных центров</div>
+        <div class="a tagline" style="--d:3">Зрение для тех, <span class="red">кто спасает.</span></div>
+        <div class="a sub" style="--d:4">Когда секунды решают жизнь — ни один голос не утонет в шуме</div>
         <div class="a hint" style="--d:6">нажмите -&gt; чтобы начать</div>
       </div></div>
     </section>
 
     <!-- 02 · ХУК НА РЕАЛЬНОМ ПРИМЕРЕ -->
-    <section class="slide" data-shade="L" data-notes="0:15–0:42 | 'Представьте: прямо сейчас, в этом самом Павильоне C2, на втором этаже пошёл дым.' Клик -> появляется голос из рации. 'В 112 за минуту падают сотни звонков. Что происходит на пульте?'">
+    <section class="slide" data-shade="L" data-notes="0:15–0:40 | 'Представьте: прямо сейчас в этом самом Павильоне C2 пошёл дым.' Клик -> реальный крик в рацию. 'В 112 летят сотни звонков. Почему экипаж приедет поздно?'">
       <div class="box"><div class="inner">
         <div class="a kick" style="--d:0">ПРЯМО СЕЙЧАС · МВЦ EXPO · ПАВИЛЬОН C2</div>
         <h1 class="a" style="--d:2">Представьте:<br>это происходит <span class="red">здесь.</span></h1>
@@ -265,66 +323,104 @@ body.instant .inc .pulse{animation:none;transform:scale(1.8);opacity:.35}
           <div class="bh">🎙 ЭФИР 112 · КАНАЛ ЧС (KK / RU)</div>
           <div class="bt" id="typeTx"></div>
         </div>
-        <h2 class="f q" data-f="2">В 112 летят <span class="red">сотни звонков.</span><br>Что происходит на пульте?</h2>
+        <h2 class="f q" data-f="2">В 112 летят сотни звонков.<br><span class="red">Почему экипаж опоздает?</span></h2>
       </div></div>
     </section>
 
-    <!-- 03 · ПЛАЧЕВНАЯ РЕАЛЬНОСТЬ: ПРИЧИНА -> СЛЕДСТВИЕ -->
-    <section class="slide center" data-shade="F" data-notes="0:42–1:08 | Раскрываем боль: сотни звонков в шуме KK/RU, операторы вбивают руками по 2 минуты, открывают 4 разных окна. Самое страшное — нет живой статистики: город не видит, где системный провал и как его исправить.">
+    <!-- 03 · ПРОБЛЕМА: ОПОЗДАНИЯ НАЧИНАЮТСЯ В РАЦИИ -->
+    <section class="slide" data-shade="L" data-notes="0:40–1:12 | Главное: скорая и МЧС опаздывают не только из-за пробок — 2-5 минут теряются ДО выезда в самой рации! Шум -> оператор печатает руками -> диктует по рации другому ведомству -> полиция не видит 3D-периметр, все тонут в бумажных рапортах. Итог: 40 000 опозданий скорой за год только в Астане.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">РЕАЛЬНОСТЬ СЕГОДНЯ</div>
-        <h1 class="a" style="--d:1">В момент ЧС город <span class="red">слепой.</span></h1>
-        <div class="chain">
-          <div class="a step" style="--d:3"><div class="sn">01 · ХАОС</div><strong>Сотни звонков</strong><small>паника, шум раций, смесь KK и RU</small></div>
-          <div class="a arr" style="--d:4">→</div>
-          <div class="a step" style="--d:5"><div class="sn">02 · РУЧНОЙ ТРУД</div><strong>Вбивают руками</strong><small>переспрос и ввод адреса: 1.5–2 мин</small></div>
-          <div class="a arr" style="--d:6">→</div>
-          <div class="a step" style="--d:7"><div class="sn">03 · НЕТ КАРТИНЫ</div><strong>4 разных окна</strong><small>карта, камеры, 112 и наряды отдельно</small></div>
-          <div class="a arr" style="--d:8">→</div>
-          <div class="a step end" style="--d:9"><div class="sn">04 · СЛЕПАЯ ЗОНА</div><strong>Нет статистики</strong><small>не ясно, где провал и как исправить</small></div>
+        <div class="a kick" style="--d:0">ПРИЧИНА КАТАСТРОФЫ</div>
+        <h1 class="a" style="--d:1;font-size:clamp(30px,3.6vw,64px)">Опоздания начинаются<br><span class="red">в рации.</span></h1>
+        <div class="pchain">
+          <div class="a pstep" style="--d:2">
+            <div class="pnum">01</div>
+            <div><strong>Шум и сломанный телефон</strong><small>Переспросы KK/RU, ручной ввод и передиктовывание между 101 / 102 / 103</small></div>
+          </div>
+          <div class="a pstep" style="--d:4">
+            <div class="pnum">02</div>
+            <div><strong>Полиция и МЧС работают вслепую</strong><small>Нет 3D-карты перехвата и этажей · часы уходят на бумажные рапорты</small></div>
+          </div>
+          <div class="a pstep end" style="--d:6">
+            <div class="pnum">03</div>
+            <div><strong>Потеря 2–5 минут до старта + 0 статистики</strong><small>Город не видит очаги в реальном времени и не знает, что чинить</small></div>
+          </div>
         </div>
-        <div class="f slam" data-f="1">Операторы тонут. <span class="red">Город реагирует вслепую.</span></div>
-      </div></div>
-    </section>
-
-    <!-- 04 · ЦИФРЫ КАТАСТРОФЫ (ПОСЛЕ ПРИМЕРА) -->
-    <section class="slide" data-shade="L" data-notes="1:08–1:30 | Вот цена этой слепоты в цифрах: по официальному аудиту только в одной Астане скорая опоздала почти 40 000 раз за год — больше ста опозданий каждый день. 10 000+ вызовов в сутки, а живой голосовой аналитики — ноль.">
-      <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">ЦЕНА ПРОБЛЕМЫ · АСТАНА И АЛМАТЫ</div>
-        <h1 class="a" style="--d:1"><span class="red">40 000</span> опозданий<br>скорой за год.</h1>
-        <h2 class="a" style="--d:3">Только в одной Астане.</h2>
-        <p class="a sub" style="--d:4">Больше 108 опозданий каждый день · официальный аудит 2025</p>
-        <div class="a statrow" style="--d:6">
-          <div class="chip"><i class="dot"></i><b>4.1 млн+</b> жителей</div>
-          <div class="chip"><b>10 000+</b> вызовов в сутки</div>
-          <div class="chip r"><b>0</b> живой голосовой статистики</div>
+        <div class="a disaster-bar" style="--d:8">
+          <b>40 000</b>
+          <span>опозданий скорой за год только в Астане · аудит 2025</span>
         </div>
       </div></div>
     </section>
 
-    <!-- 05 · ЧТО МЫ ПРЕДЛАГАЕМ: QYRAN -->
-    <section class="slide center" data-shade="F" data-notes="1:30–1:55 | Чётко: ЧТО мы предлагаем. QYRAN — это локальный ИИ-слой поверх 112 и раций. Превращает голос в 3D-карту, маршруты и живую статистику города. За полсекунды вместо двух минут.">
+    <!-- 04 · ЧТО МЫ ПРЕДЛАГАЕМ: QYRAN -->
+    <section class="slide center" data-shade="F" data-notes="1:12–1:34 | Вот наше решение. QYRAN — локальный ИИ поверх 112 и раций. Превращает голос в 3D-карту, маршруты и авто-рапорты за полсекунды вместо 2-5 минут.">
       <div class="box"><div class="inner">
         <div class="a kick" style="--d:0">ЧТО МЫ ПРЕДЛАГАЕМ</div>
-        <div class="a logo" style="--d:1;font-size:clamp(64px,9.5vw,168px)">QYRAN</div>
-        <p class="a sub" style="--d:2;color:#fff;font-weight:600;max-width:1020px;margin:14px auto 0">ИИ-слой поверх 112 и раций: превращает хаос эфира в <span class="red">3D-карту</span> и <span class="red">статистику города.</span></p>
+        <div class="a logo" style="--d:1;font-size:clamp(64px,9.2vw,160px)">QYRAN</div>
+        <p class="a sub" style="--d:2;color:#fff;font-weight:600">Локальный ИИ поверх 112 и раций: <span class="red">голос → 3D-карта и авто-рапорт.</span></p>
         <div class="f flexrow flow" data-f="1">
-          <div class="node"><div class="tagn">01 · ГОЛОС</div><span>112 и рации</span><small>казахский + русский прямо в радиошуме</small></div>
+          <div class="node"><div class="tagn">01 · ЭФИР</div><span>112 и рации</span><small>KK + RU прямо в радиошуме</small></div>
           <div class="conn"></div>
-          <div class="node"><div class="tagn">02 · ЛОКАЛЬНЫЙ ИИ</div><span>Понимает смысл</span><small>что, где, этаж, люди и приоритет</small></div>
+          <div class="node"><div class="tagn">02 · ИИ БЕЗ ОБЛАКА</div><span>Понимает смысл</span><small>что, где, этаж и приоритет</small></div>
           <div class="conn"></div>
-          <div class="node"><div class="tagn">03 · ГОРОД НА ЭКРАНЕ</div><span>3D + Аналитика</span><small>точка, камеры, маршрут OSRM и очаги</small></div>
+          <div class="node"><div class="tagn">03 · ЕДИНЫЙ ЭКРАН</div><span>3D + Протокол</span><small>точка, маршрут, камеры и рапорт</small></div>
         </div>
-        <div class="f badge" data-f="1" style="--d:3">0.5 секунды вместо 2 минут ручного ввода</div>
+        <div class="f badge" data-f="1" style="--d:3">0.5 секунды вместо 2–5 минут в рации</div>
       </div></div>
     </section>
 
-    <!-- 06 · ЖИВОЕ 3D-ДЕМО: КАЖДЫЙ ЭТАЖ НА ЭКРАНЕ -->
-    <section class="slide" data-shade="D" data-notes="1:55–2:35 | LIVE ДЕМО! Показываем 3D-здание Павильона C2 по этажам (клавиши 1-6: периметр, эвакуация, скорая) или переключаемся на localhost:8000 (Шквал x5 -> a02.kk -> HITL Enter). Без мышки. Один клик диспетчера.">
+    <!-- 05 · ЖИВОЕ ВИДЕО НА НОУТБУКЕ (СЛЕВА КОММЕНТАРИИ · СПРАВА ДИСПЛЕЙ) -->
+    <section class="slide wide" data-shade="F" data-notes="1:34–2:10 | Смотрите реальную запись с моего ноутбука (RTX 4060): справа живой пульт QYRAN, слева что происходит по шагам. 5 параллельных KK/RU докладов -> Whisper GPU исправляет шум за 349 мс -> 3D-карта, маршрут и 1 клик диспетчера по Закону 230-VIII.">
+      <div class="box"><div class="inner">
+        <div class="demo-split">
+          <div>
+            <div class="a kick" style="--d:0">РЕАЛЬНЫЙ MVP · ЗАПИСЬ С RTX 4060</div>
+            <h1 class="a" style="--d:1;font-size:clamp(28px,3.0vw,54px)">Как это работает<br><span class="red">прямо сейчас.</span></h1>
+            <div class="demo-notes">
+              <div class="a dstep hi" style="--d:2">
+                <div class="dn">01</div>
+                <div><strong>Шквал эфира KK / RU</strong><small>5 параллельных докладов в шуме</small></div>
+              </div>
+              <div class="a dstep" style="--d:3">
+                <div class="dn">02</div>
+                <div><strong>Whisper GPU · 349 мс</strong><small>Сам исправляет искажения рации</small></div>
+              </div>
+              <div class="a dstep" style="--d:4">
+                <div class="dn">03</div>
+                <div><strong>3D-карта + маршрут</strong><small>Павильон C2, датчики и расчёт 101</small></div>
+              </div>
+              <div class="a dstep" style="--d:5">
+                <div class="dn">04</div>
+                <div><strong>1 клик · Закон № 230-VIII</strong><small>HITL-подтверждение + аудит SHA-256</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="a laptop" style="--d:2">
+            <div class="laptop-lid">
+              <div class="laptop-bar">
+                <div class="laptop-dots"><i></i><i></i><i></i></div>
+                <div class="laptop-url">localhost:8000 · QYRAN 2.0 ON-PREMISE</div>
+                <div class="laptop-live">RTX 4060 · 0 CLOUD</div>
+              </div>
+              <div class="laptop-screen">
+                <video id="demoVid" src="assets/qyran_demo.mp4" poster="assets/qyran_demo_poster.png" autoplay loop muted playsinline></video>
+                <img class="pdf-frame" src="assets/qyran_demo_poster.png" alt="Живой пульт QYRAN 2.0 на RTX 4060">
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 06 · 3D-ТАКТИКА ВЖИВУЮ: КАЖДЫЙ ЭТАЖ И ПЕРЕХВАТ -->
+    <section class="slide" data-shade="D" data-notes="2:10–2:38 | И вот как это выглядит на объекте по этажам — прямо здесь, в Павильоне C2. Нажимаю 1 — полиция мгновенно видит периметр перехвата 250 м; 2 — маршрут эвакуации; 4 — скорая. Никаких слепых переговоров по рации.">
       <div class="box" style="width:min(38vw,680px)"><div class="inner">
-        <div class="a kick" style="--d:0">LIVE · FULL-STACK GPU MVP · EXPO C2</div>
-        <h1 class="a" style="--d:1;font-size:clamp(32px,3.8vw,70px)">Говорю —<br>и каждый этаж<br><span class="red">на экране.</span></h1>
-        <p class="a sub" style="--d:3">Без мышки. Без ручного ввода. Решение в один клик.</p>
+        <div class="a kick" style="--d:0">3D-ТАКТИКА · ПАВИЛЬОН C2</div>
+        <h1 class="a" style="--d:1;font-size:clamp(32px,3.6vw,64px)">Каждый этаж<br><span class="red">как на ладони.</span></h1>
+        <p class="a sub" style="--d:3">Полиции легче перекрыть периметр. МЧС видит этаж очага. Всё в 1 клик.</p>
         <div class="a legend" style="--d:5">
           <span style="--c:#ff3b30">очаг</span>
           <span style="--c:#ffb020">заблокированы</span>
@@ -336,15 +432,15 @@ body.instant .inc .pulse{animation:none;transform:scale(1.8);opacity:.35}
     </section>
 
     <!-- 07 · РЕАЛЬНЫЙ ИИ: ВЕРИФИЦИРОВАННЫЕ ЗАМЕРЫ GPU -->
-    <section class="slide center" data-shade="F" data-notes="2:35–3:02 | Это не обёртка над ChatGPT и не макет. Реальные замеры на этом ноутбуке (RTX 4060): ошибки речи в шуме упали на 89% (с 28.2% до 3.1%), скорость 20x быстрее реального времени (0.5 сек на клип), 100% авто-язык KK/RU и 0 облака.">
+    <section class="slide center" data-shade="F" data-notes="2:38–3:00 | Не обёртка над ChatGPT. Реальные замеры прямо на этом ноутбуке: ошибки речи в радиошуме упали на 89% (с 28.2% до 3.1%), скорость 20x RT, 100% авто-язык KK/RU, 2.1 ГБ памяти без интернета.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">НЕ ОБЁРТКА НАД CHATGPT · ЗАМЕРЫ НА ЭТОМ НОУТБУКЕ</div>
-        <h1 class="a" style="--d:1">Ошибки речи в шуме<br>упали на <span class="red">89%</span>.</h1>
+        <div class="a kick" style="--d:0">НЕ ОБЁРТКА НАД CHATGPT · ЗАМЕРЫ НА RTX 4060</div>
+        <h1 class="a" style="--d:1">Ошибки в шуме<br>упали на <span class="red">89%</span>.</h1>
         <div class="kpi4 a" style="--d:3">
-          <div class="kbox hi"><small>WER · АСТАНА EXPO</small><strong class="red"><s class="oldv">28.2%</s>3.1%</strong><span>Снижение ошибок на -89.0% в радиошуме</span></div>
-          <div class="kbox"><small>СКОРОСТЬ · RTX 4060</small><strong>20× RT</strong><span>Средняя обработка: 0.5 сек на доклад</span></div>
-          <div class="kbox"><small>АВТО-ЯЗЫК KK / RU</small><strong>100%</strong><span>Перехвачено 2/2 галлюцинаций Whisper</span></div>
-          <div class="kbox"><small>100% ON-PREMISE</small><strong>2.1 ГБ</strong><span>Whisper-v3-turbo + mDeBERTa · 0 облака</span></div>
+          <div class="kbox hi"><small>WER · РАДИОШУМ</small><strong class="red"><s class="oldv">28.2%</s>3.1%</strong><span>Точность в эфире выросла в 9 раз</span></div>
+          <div class="kbox"><small>СКОРОСТЬ</small><strong>20× RT</strong><span>0.5 сек на доклад локально</span></div>
+          <div class="kbox"><small>ЯЗЫК KK / RU</small><strong>100%</strong><span>2/2 галлюцинаций перехвачено</span></div>
+          <div class="kbox"><small>ПАМЯТЬ GPU</small><strong>2.1 ГБ</strong><span>Whisper + mDeBERTa · 0 облака</span></div>
         </div>
         <div class="repstrip a" style="--d:5">
           <span><s>«дұром»</s> → <b>«дрон»</b></span>
@@ -354,163 +450,121 @@ body.instant .inc .pulse{animation:none;transform:scale(1.8);opacity:.35}
       </div></div>
     </section>
 
-    <!-- 08 · ПОЧЕМУ СЕЙЧАС? (ИДЕАЛЬНЫЙ ШТОРМ 2026 + ЗАКОН 230-VIII) -->
-    <section class="slide center" data-shade="F" data-notes="3:02–3:30 | Почему именно сейчас? Три сдвига: 1) С 18 января 2026 действует Закон РК 230-VIII 'Об ИИ' — облако запрещено, нужны HITL и аудит, и у нас это уже в коде (SHA-256 + маскирование ИИН). 2) В США сделки по AI-911 уже на $2.2 млрд. 3) Локальные нейросети впервые влезли в 2.1 ГБ VRAM.">
+    <!-- 08 · ИМПАКТ: ЧТО МЕНЯЕТСЯ С QYRAN VS БЕЗ QYRAN -->
+    <section class="slide center" data-shade="F" data-notes="3:00–3:28 | Главный вопрос: ну хорошо, а что изменится с нами? Посмотрите на разницу. Вместо потери 2-5 минут в рации — выезд за полсекунды. Полиция ловит нарушителя по 3D-периметру, а не вслепую. Бумажные рапорты генерируются сами (-70% волокиты). Акимат впервые видит живую статистику очагов.">
+      <div class="box"><div class="inner">
+        <div class="a kick" style="--d:0">ЧТО МЕНЯЕТСЯ · ИМПАКТ</div>
+        <h1 class="a" style="--d:1">Без нас — вслепую.<br>С нами — <span class="red">на опережение.</span></h1>
+        <table class="impact a" style="--d:3">
+          <tr><th>Сфера</th><th>Без QYRAN (сегодня)</th><th class="after">С QYRAN (завтра)</th></tr>
+          <tr><td>Выезд на ЧС</td><td class="dim">2–5 мин потерь в рации</td><td class="after"><b>0.5 сек</b> — сигнал сразу всем службам</td></tr>
+          <tr><td>Полиция и МЧС</td><td class="dim">слепые переговоры по голосу</td><td class="after"><b>3D-перехват</b>, этажи и камеры на 1 экране</td></tr>
+          <tr><td>Бумажная волокита</td><td class="dim">ручные карточки и рапорты</td><td class="after"><b>-70% рутины</b> — авто-протокол + SHA-256</td></tr>
+          <tr><td>Аналитика города</td><td class="dim">0 живых данных из эфира</td><td class="after"><b>-15–20% холостых выездов</b> и карта очагов</td></tr>
+        </table>
+        <div class="a impact-foot" style="--d:5">В масштабе одной Астаны: минус тысячи часов рутины и сохранённые жизни каждый месяц</div>
+      </div></div>
+    </section>
+
+    <!-- 09 · ПОЧЕМУ ИМЕННО СЕЙЧАС (ВЧЕРА НЕВОЗМОЖНО -> СЕГОДНЯ ОКНО ОТКРЫТО) -->
+    <section class="slide center" data-shade="F" data-notes="3:28–3:52 | Почему именно в 2026? Год назад сделать это в Казахстане было невозможно! 1) 18 января 2026 Закон № 230-VIII юридически запретил западные облака для ЧС — ниша освободилась законом. 2) Железо подешевело в 30 раз: вместо дата-центра за $50K всё влезает в 2.1 ГБ за $1.5K. 3) В США Axon уже скупил голосовые AI-911 за $1.26B, а в ЦА ниша свободна.">
       <div class="box"><div class="inner">
         <div class="a kick" style="--d:0">ПОЧЕМУ ИМЕННО СЕЙЧАС · 2026</div>
-        <h1 class="a" style="--d:1">Три сдвига открыли <span class="red">окно</span><br>для суверенного ИИ.</h1>
-        <div class="cols">
-          <div class="a col now" style="--d:2">
-            <div>
-              <div class="n">01 · ЗАКОН РК № 230-VIII</div>
-              <div class="big red">18 янв 2026</div>
-              <span>Вступил в силу закон об ИИ</span>
-              <small>Запрет облака для ЧС, обязательный контроль человека (ст. 19), маркировка (ст. 21) и защита ИИН. <b>У нас уже в коде + аудит SHA-256.</b></small>
-            </div>
+        <h1 class="a" style="--d:1">Год назад — невозможно.<br>Сегодня — <span class="red">окно открыто.</span></h1>
+        <div class="now-rows">
+          <div class="a nrow hi" style="--d:2">
+            <div class="ntag">01 · ЗАКОН РК<b>18 янв 2026</b></div>
+            <div class="old"><s>До 2026: любые облака</s></div>
+            <div class="midarr">→</div>
+            <div class="newv">Закон № 230-VIII <b>запретил облако для ЧС</b> и потребовал локальный HITL + аудит</div>
           </div>
-          <div class="a col" style="--d:4">
-            <div>
-              <div class="n">02 · ГЛОБАЛЬНАЯ ВОЛНА</div>
-              <div class="big">$2.2 млрд</div>
-              <span>Бум голосового AI-911</span>
-              <small>Axon купил <b>Prepared ($640M)</b> и <b>Carbyne ($625M)</b>, <b>RapidSOS</b> стал единорогом за $1B. Весь мир переводит 112 на ИИ.</small>
-            </div>
+          <div class="a nrow" style="--d:4">
+            <div class="ntag">02 · ЖЕЛЕЗО<b>$50K → $1.5K</b></div>
+            <div class="old"><s>Вчера: нужен дата-центр</s></div>
+            <div class="midarr">→</div>
+            <div class="newv">В 2026 локальный KK/RU ИИ влезает в <b>2.1 ГБ на одном сервере</b> без интернета</div>
           </div>
-          <div class="a col" style="--d:6">
-            <div>
-              <div class="n">03 · ПРОРЫВ OPEN-WEIGHTS</div>
-              <div class="big">2.1 ГБ</div>
-              <span>SOTA ИИ без облака</span>
-              <small>Впервые распознавание казахского и русского в шуме работает <b>полностью оффлайн</b> на одном сервере внутри страны.</small>
-            </div>
+          <div class="a nrow" style="--d:6">
+            <div class="ntag">03 · РЫНОК<b>$2.26 млрд</b></div>
+            <div class="old"><s>Вчера: ручной 911 / 112</s></div>
+            <div class="midarr">→</div>
+            <div class="newv">Axon купил <b>Prepared ($640M)</b> и <b>Carbyne ($625M)</b>, RapidSOS — <b>$1B</b>. В ЦА мы первые</div>
           </div>
         </div>
       </div></div>
     </section>
 
-    <!-- 09 · ПОЧЕМУ НЕ КОНКУРЕНТЫ? -->
-    <section class="slide center" data-shade="F" data-notes="3:30–3:50 | Почему не конкуренты? Көмек-112 и ГИС — это просто карта с ручным вводом. Американские Axon и RapidSOS живут в облаке США, нарушают закон РК и не понимают казахский. QYRAN закрывает всё сразу.">
+    <!-- 10 · ПОЧЕМУ НЕ КОНКУРЕНТЫ -->
+    <section class="slide center" data-shade="F" data-notes="3:52–4:08 | Көмек-112 и ГИС — статика с ручным вводом. Западные Axon и RapidSOS живут в облаке США, нарушают Закон РК и не понимают казахский. QYRAN — единственный суверенный KK/RU голосовой слой.">
       <div class="box"><div class="inner">
         <div class="a kick" style="--d:0">ПОЧЕМУ НЕ КОНКУРЕНТЫ</div>
-        <h1 class="a" style="--d:1">ГИС — просто карта.<br>Мы <span class="red">оживляем её голосом.</span></h1>
+        <h1 class="a" style="--d:1">ГИС — просто карта.<br>Мы даём ей <span class="red">зрение.</span></h1>
         <table class="cmp a" style="--d:3">
           <tr><th></th><th>Көмек-112 / ГИС</th><th>US Cloud (Axon / RapidSOS)</th><th class="q">QYRAN</th></tr>
-          <tr><td>Ввод данных</td><td class="no">руками (2 мин)</td><td>голосом</td><td class="q">голосом (0.5 сек)</td></tr>
+          <tr><td>Ввод данных</td><td class="no">руками (2–5 мин)</td><td>голосом</td><td class="q">голосом (0.5 сек)</td></tr>
           <tr><td>Казахский в шуме</td><td class="no">нет</td><td class="no">нет (English)</td><td class="q">KK + RU (WER -89%)</td></tr>
           <tr><td>Где данные</td><td>локально</td><td class="no">облако США</td><td class="q">100% Air-Gap в РК</td></tr>
           <tr><td>Закон РК № 230-VIII</td><td class="no">нет</td><td class="no">нарушает</td><td class="q">HITL + ст. 21 + SHA-256</td></tr>
-          <tr><td>Живая статистика ЧС</td><td class="no">ручные отчёты</td><td>в облаке</td><td class="q">очаги и прогноз пиков</td></tr>
+          <tr><td>3D + Авто-рапорты</td><td class="no">вручную</td><td>в облаке</td><td class="q">автоматически из эфира</td></tr>
         </table>
       </div></div>
     </section>
 
-    <!-- 10 · GOVTECH-МОДЕЛЬ: ВНЕДРЕНИЕ, СТАТИСТИКА И МАСШТАБ -->
-    <section class="slide center" data-shade="F" data-notes="3:50–4:15 | Наш фокус — госсектор и критические объекты. Не ломаем 112 и рации: подключаемся через RoIP-шлюз за $120. Государство впервые получает живую статистику по районам и видит, что исправлять. Заходим через бесплатный 30-дневный теневой пилот -> годовая лицензия.">
+    <!-- 11 · ГДЕ РАБОТАЕТ (НЕ ТОЛЬКО ГОРОД) И ПЛАН 500 000 ТЕНГЕ -->
+    <section class="slide center" data-shade="F" data-notes="4:08–4:28 | QYRAN работает не только в городе 112. Полиция — 3D-перехват. ТЭЦ и аэропорты — без замены раций через RoIP за $120. И автономные полевые штабы — 100% без связи и облака. Приз 500 000 тенге целиком идёт в 90-дневный теневой пилот.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">ГОССЕКТОР · ВНЕДРЕНИЕ И МАСШТАБ</div>
-        <h1 class="a" style="--d:1">Без замены раций.<br><span class="red">Пилот → Город → Страна.</span></h1>
-        <div class="cols">
-          <div class="a col" style="--d:2">
-            <div>
-              <div class="n">01 · НЕ ЛОМАЕМ 112</div>
-              <span>Надстройка поверх связи</span>
-              <small>Подключаемся к <b>Көмек-112</b>, рациям <b>Motorola / Hytera</b> (шлюз RoIP ~$120) и камерам <b>Сергек</b>.</small>
-            </div>
-          </div>
-          <div class="a col now" style="--d:4">
-            <div>
-              <div class="n">02 · ЧТО ПОЛУЧАЕТ ГОРОД</div>
-              <span>Живая статистика и ROI</span>
-              <small>Акимат и МЧС <b>впервые видят</b> горячие точки, пики нагрузки и где не хватает бригад (<b>-15–20%</b> холостых выездов).</small>
-            </div>
-          </div>
-          <div class="a col" style="--d:6">
-            <div>
-              <div class="n">03 · МОДЕЛЬ B2G + КВАЗИГОС</div>
-              <span>Теневой пилот → Лицензия</span>
-              <small>Бесплатный 30-дневный пилот без риска для пульта → <b>внедрение + годовая лицензия</b> за узел или объект.</small>
-            </div>
-          </div>
+        <div class="a kick" style="--d:0">МАСШТАБ И ПЛАН НА 90 ДНЕЙ</div>
+        <h1 class="a" style="--d:1">От города —<br>до <span class="red">автономных штабов.</span></h1>
+        <div class="dom4">
+          <div class="a dcard hi" style="--d:2"><div class="dn">01 · ГОРОДА</div><strong>112 и МЧС</strong><small>20 регионов РК и 3 мегаполиса поверх Көмек-112</small></div>
+          <div class="a dcard" style="--d:3"><div class="dn">02 · ПОЛИЦИЯ</div><strong>3D-перехват</strong><small>Периметр, камеры и пути отхода в реальном времени</small></div>
+          <div class="a dcard" style="--d:4"><div class="dn">03 · ОБЪЕКТЫ</div><strong>ТЭЦ и Аэропорты</strong><small>Шлюз RoIP (~$120) поверх раций Motorola / Hytera</small></div>
+          <div class="a dcard" style="--d:5"><div class="dn">04 · ОФФЛАЙН</div><strong>Полевые штабы</strong><small>Тактический контур: работает на 1 сервере без связи</small></div>
         </div>
-        <div class="a badges" style="--d:8">
-          <span class="r">20 регионов РК (ДЧС / 112)</span>
-          <span>3 мегаполиса</span>
-          <span>Ситуационные центры акиматов</span>
-          <span>ТЭЦ · Аэропорты · EXPO</span>
-          <span>Экспорт в ЦА</span>
-        </div>
-      </div></div>
-    </section>
-
-    <!-- 11 · ДОРОЖНАЯ КАРТА И ПРИЗ 500 000 ТЕНГЕ -->
-    <section class="slide center" data-shade="F" data-notes="4:15–4:30 | Чёткий план: сейчас готовый GPU MVP. За 90 дней собираем промышленный 4-канальный RoIP-шлюз, размечаем 50 часов реального эфира для LoRA и заходим в 30-дневный теневой пилот. Приз 500 000 тенге целиком идёт на этот пилот.">
-      <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">ДОРОЖНАЯ КАРТА · 2026–2027</div>
-        <h1 class="a" style="--d:1">От рабочего MVP —<br><span class="red">к пилоту за 90 дней.</span></h1>
-        <div class="cols">
-          <div class="a col now" style="--d:2">
-            <div>
-              <div class="n">СЕЙЧАС · ГОТОВО</div>
-              <span>Работающий GPU MVP</span>
-              <small>Whisper + mDeBERTa, 3D EXPO C2, аудит SHA-256, тесты 7/7, WER -89%.</small>
-            </div>
-          </div>
-          <div class="a col" style="--d:4">
-            <div>
-              <div class="n">1–3 МЕСЯЦА</div>
-              <span>RoIP-шлюз и Теневой пилот</span>
-              <small>4-канальный шлюз к рациям, 30-дневный пилот в ДЧС/объекте, LoRA на 50 ч эфира.</small>
-            </div>
-          </div>
-          <div class="a col" style="--d:6">
-            <div>
-              <div class="n">4–12 МЕСЯЦЕВ</div>
-              <span>Реестр ПО и Города</span>
-              <small>Astana Hub, испытания ИБ РК, первые контракты с объектами и городским узлом 112.</small>
-            </div>
-          </div>
-        </div>
-        <div class="a prizebar" style="--d:8">
-          <div class="ph">КУДА ПОЙДЁТ ПРИЗОВОЙ ФОНД 500 000 ₸</div>
-          <div class="pitem"><strong>220 000 ₸</strong><small>4-кан. аппаратный RoIP-шлюз Motorola/Hytera</small></div>
-          <div class="pitem"><strong>180 000 ₸</strong><small>50 часов казахско-русского эфира (LoRA)</small></div>
+        <div class="a prizebar" style="--d:7">
+          <div class="ph">ПРИЗОВОЙ ФОНД 500 000 ₸ → ПЕРВЫЙ ТЕНЕВОЙ ПИЛОТ ЗА 90 ДНЕЙ</div>
+          <div class="pitem"><strong>220 000 ₸</strong><small>4-кан. аппаратный RoIP-шлюз к рациям</small></div>
+          <div class="pitem"><strong>180 000 ₸</strong><small>50 ч реального KK/RU эфира (LoRA)</small></div>
           <div class="pitem"><strong>100 000 ₸</strong><small>Полевой 30-дневный теневой пилот</small></div>
         </div>
       </div></div>
     </section>
 
-    <!-- 12 · ПОЧЕМУ ИМЕННО МЫ И ФИНАЛ -->
-    <section class="slide" data-shade="L" data-notes="4:30–4:48 | Почему именно мы? Мы не рисовали макеты в Figma — мы написали рабочее GPU-ядро. Я, Ералы Абуталифулы, автор 100% кода QYRAN и сооснователь Klim Systems; Нұржан Әбдік закрывает продукт, GovTech-пилоты и Закон 230-VIII. QYRAN. Ты говоришь — город видит. Проверьте нас прямо сейчас!">
+    <!-- 12 · ПОЧЕМУ ИМЕННО МЫ (РЕГАЛИИ + КОМАНДА + ФИНАЛ) -->
+    <section class="slide" data-shade="L" data-notes="4:28–4:48 | Почему именно мы доведём это до внедрения? За нами не просто два студента с идеей — за нами реальный продакшн: своя инженерная студия Klim Systems с клиентами в США и РК, призёрство OneIdea 2026 для Efes KZ, Decentrathon 5.0 для inDrive и наш собственный Speech AI проект Qalqan Voice для казахской речи. QYRAN — зрение для тех, кто спасает. Спасибо!">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">ПОЧЕМУ ИМЕННО МЫ</div>
-        <h1 class="a" style="--d:1;font-size:clamp(28px,2.85vw,52px)">Мы не рисовали Figma.<br><span class="red">Мы написали ядро.</span></h1>
-        <div class="team-stack">
-          <div class="a tcard lead" style="--d:3">
+        <div class="a kick" style="--d:0">ПОЧЕМУ ИМЕННО МЫ · РЕГАЛИИ</div>
+        <h1 class="a" style="--d:1;font-size:clamp(28px,2.8vw,50px)">За нами продакшн,<br><span class="red">а не слайды.</span></h1>
+        <div class="reg-grid">
+          <div class="a reg" style="--d:2"><strong>Klim Systems</strong><small>Своя студия · прод-клиенты США и РК</small></div>
+          <div class="a reg" style="--d:3"><strong>OneIdea 2026 · Efes KZ</strong><small>Призёр · отгруженный AI-продукт (150+ тестов)</small></div>
+          <div class="a reg" style="--d:4"><strong>Decentrathon 5.0 · inDrive</strong><small>AI-скоринг + fairness-аудит (AI Track)</small></div>
+          <div class="a reg" style="--d:5"><strong>Qalqan Voice · Speech AI</strong><small>Наш real-time детектор KK/RU речи (PyTorch)</small></div>
+        </div>
+        <div class="team-row">
+          <div class="a tcard lead" style="--d:6">
             <img class="photo" src="assets/team_yeraly.jpg" alt="Ералы Абуталифулы">
             <div>
               <div class="tname">Ералы Абуталифулы</div>
-              <div class="trole">FOUNDER · AI/ML &amp; ARCHITECT</div>
-              <div class="tbio">Написал 100% кода QYRAN · Co-Founder студии <b>Klim Systems</b> · призёр <b>OneIdea 2026</b></div>
-              <div class="tpills"><span>Whisper GPU</span><span>mDeBERTa</span><span>FastAPI</span><span>3D GIS</span><span>SHA-256</span></div>
+              <div class="trole">FOUNDER · КБТУ · AI/ML</div>
+              <div class="tbio">Co-Founder Klim Systems · 100% кода QYRAN · 29+ репо</div>
             </div>
           </div>
-          <div class="a tcard" style="--d:4">
+          <div class="a tcard" style="--d:7">
             <img class="photo" src="assets/team_nurzhan.jpg" alt="Нұржан Әбдік">
             <div>
               <div class="tname">Нұржан Әбдік</div>
-              <div class="trole">CO-FOUNDER · GOVTECH OPS &amp; PRODUCT</div>
-              <div class="tbio">Продукт, запуск 30-дневных пилотов в 112/объектах, комплаенс Закона РК № 230-VIII и QA</div>
-              <div class="tpills"><span>GovTech Pilots</span><span>Закон № 230-VIII</span><span>Product &amp; QA</span></div>
+              <div class="trole">CO-FOUNDER · КБТУ · GOVTECH</div>
+              <div class="tbio">Продукт, 30-дн. пилоты, Закон № 230-VIII и QA</div>
             </div>
           </div>
         </div>
-        <div class="a final-bar" style="--d:6">
+        <div class="a final-bar" style="--d:8">
           <div>
-            <div class="fquote" style="font-size:clamp(17px,1.32vw,22px)">QYRAN. Ты говоришь — <span class="red">город видит.</span></div>
-            <div class="fsub">Проверьте вживую на вашем голосе прямо сейчас · github.com/overloooooord/qyran</div>
+            <div class="fquote">QYRAN. Зрение для тех, <span class="red">кто спасает.</span></div>
+            <div class="fsub">Готовы проверить вживую на вашем голосе прямо сейчас</div>
           </div>
           <div class="qrs">
-            <figure><img src="assets/qr_github.png" alt="QR GitHub"><figcaption>GitHub MVP</figcaption></figure>
             <figure><img src="assets/qr_klim.png" alt="QR Klim Systems"><figcaption>Klim Systems</figcaption></figure>
           </div>
         </div>
@@ -537,7 +591,6 @@ body.instant .inc .pulse{animation:none;transform:scale(1.8);opacity:.35}
     <b>F</b>полный экран<br>
     <b>N</b>заметки спикера<br>
     <b>1–6</b>действия на 3D-здании (Слайд 6)<br>
-    <b>S</b>звук вкл/выкл<br>
     <b>Home</b>в начало
   </div></div>
 </div>
@@ -560,7 +613,7 @@ var BLD_C = [71.4176, 51.0879];
 var THREATS = [
   {t:'uav', c:[71.4740,51.1620], l:'БПЛА · ТЭЦ-2 Астана'},
   {t:'other', c:[71.4040,51.1420], l:'Задымление · Хан Шатыр'},
-  {t:'person', c:[71.4720,51.1220], l:'Скопление · Акорда'},
+  {t:'person', c:[71.4720,51.1220], l:'Перехват 102 · Акорда'},
   {t:'fire', c:[71.4180,51.0880], l:'Пожар · МВЦ EXPO'},
   {t:'crash', c:[71.4660,51.0700], l:'Скорая 103 · задержка'},
   {t:'uav', c:[71.4540,51.0380], l:'Дрон · зона аэропорта'}
@@ -598,7 +651,7 @@ function initMap(){
 }
 function createMap(style){
   try{
-    map = new maplibregl.Map({container:'map', style:style, center:[71.4180,51.1020], zoom:11.3, pitch:24, bearing:0, maxPitch:78, preserveDrawingBuffer:true, attributionControl:{compact:true}});
+    map = new maplibregl.Map({container:'map', style:style, center:[71.4180,51.1020], zoom:11.4, pitch:28, bearing:0, maxPitch:78, preserveDrawingBuffer:true, attributionControl:{compact:true}});
     map.on('load', onLoad);
     map.on('error', function(){});
   }catch(e){ document.body.classList.add('nomap'); }
@@ -742,14 +795,14 @@ function bReport(sev, text, kind, count, t, floor){
   bItems.unshift({sev:sev, text:text, st:'новый'});
   renderOps(bItems); updCounts(); updateB3D();
 }
-function bPerimeter(){ setZone(BLD_C, 250); opsLog('Периметр 250 м · подъезды перекрыты'); }
+function bPerimeter(){ setZone(BLD_C, 250); opsLog('Полиция 102: периметр 250 м перекрыт'); }
 function bEvac(){
   var list = actors.filter(function(a){ return a.kind === 'civ'; });
   addRoute([along(0.2), EXIT, ASSEMBLY], '#22c55e');
   list.forEach(function(a){ a.kind = 'safe'; a.color = COL.safe; moveActor(a, jitter(ASSEMBLY, 0.00022, 0.00018), 0, 1400, updCounts); });
   updCounts(); opsLog('Эвакуация: '+list.length+' чел. → южный выход'); toast('Эвакуация · '+list.length+' чел. через южный выход', true);
 }
-function bTeam(){ addRoute([dest(EXIT, 210, 80), EXIT], '#38bdf8'); opsLog('Расчёт МЧС · 4 ед. выдвинулись'); toast('Расчёт МЧС выдвинулся', true); }
+function bTeam(){ addRoute([dest(EXIT, 210, 80), EXIT], '#38bdf8'); opsLog('Расчёт МЧС 101 · 4 ед. выдвинулись'); toast('Расчёт МЧС выдвинулся', true); }
 function bAmb(){ addRoute([dest(ASSEMBLY, 250, 320), ASSEMBLY], '#f8fafc'); opsLog('Скорая 103 · ETA 3 мин 40 с'); toast('Скорая 103 направлена · ETA 3:40', true); }
 function bRecon(){ addActor('drone', dest(BLD_C, 30, 90), 70, {size:6, h:2}); updateB3D(); opsLog('Камеры C2-2F + дрон: видео в штаб'); }
 function bAlert(){ opsLog('Оповещение 112: радиус 500 м'); toast('Оповещение 112: радиус 500 м', true); }
@@ -765,7 +818,7 @@ function bEnter(){
     var d = el('div'); d.appendChild(el('small', null, k[0])); var b = el('b', k[2]?'r':null, k[1]); b.id='kpi_'+k[3]; d.appendChild(b); kp.appendChild(d);
   });
   var bt = $('opsBtns'); bt.innerHTML = '';
-  [['Периметр 250 м', bPerimeter],['Эвакуация', bEvac],['Расчёт МЧС', bTeam],['Скорая 103', bAmb],['Камеры / дрон', bRecon],['Оповещение 112', bAlert]].forEach(function(b, idx){
+  [['Периметр 102', bPerimeter],['Эвакуация', bEvac],['Расчёт МЧС', bTeam],['Скорая 103', bAmb],['Камеры / дрон', bRecon],['Оповещение 112', bAlert]].forEach(function(b, idx){
     var x = el('button'); x.appendChild(el('span', null, b[0])); x.appendChild(el('kbd', null, String(idx+1)));
     x.addEventListener('click', function(ev){ ev.stopPropagation(); x.classList.add('done'); b[1](); });
     bt.appendChild(x);
@@ -802,19 +855,22 @@ var SL = [
       spawn({c:BLD_C, label:'Пожар · 2 этаж · EXPO C2', h:48});
     });
   }, function(){}]},
-  {id:'chaos', frags:1, enter:function(){}, frag:[null, function(){}]},
-  {id:'numbers', enter:function(){
+  {id:'problem', enter:function(){
     clearIncidents(); setBuilding(0); PILLAR_M=75;
-    fly(cityCam(3800), 1.0);
-    THREATS.forEach(function(t,k){ later(function(){ spawn({c:t.c, label:t.l, h:t.t==='uav'?240:80}); }, 250+k*240); });
+    fly(cityCam(3400), 0.9);
+    THREATS.forEach(function(t,k){ later(function(){ spawn({c:t.c, label:t.l, h:t.t==='uav'?240:80}); }, 220+k*200); });
   }},
-  {id:'offer', frags:1, enter:function(){}, frag:[null, function(){}]},
+  {id:'offer', frags:1, enter:function(){ clearIncidents(); setBuilding(0); fly({center:[71.426,51.118], zoom:13.4, pitch:58, bearing:-18, duration:2200, curve:1.3}, 0.8); }, frag:[null, function(){}]},
+  {id:'video', enter:function(){
+    clearIncidents(); setBuilding(0);
+    var v = $('demoVid'); if(v && !INSTANT){ try{ v.currentTime = 0; v.play(); }catch(e){} }
+  }},
   {id:'building', enter:bEnter, leave:bLeave},
   {id:'ai', enter:function(){ clearIncidents(); setBuilding(0); fly({center:[71.426,51.118], zoom:13.5, pitch:58, bearing:-18, duration:2400, curve:1.3}, 0.9); }},
+  {id:'impact', enter:function(){}},
   {id:'whynow', enter:function(){}},
   {id:'compare', enter:function(){}},
-  {id:'gov', enter:function(){ fly({center:[71.430,51.126], zoom:13.3, pitch:54, bearing:16, duration:2200, curve:1.3}, 0.8); }},
-  {id:'roadmap', enter:function(){}},
+  {id:'scale', enter:function(){ fly({center:[71.430,51.126], zoom:13.3, pitch:54, bearing:16, duration:2200, curve:1.3}, 0.8); }},
   {id:'team', enter:function(){ clearIncidents(); PILLAR_M=8; fly({center:[71.4152,51.0879], zoom:16.0, pitch:62, bearing:32, duration:2800, curve:1.4}, 3.2); later(raiseBuilding, 700); }}
 ];
 
@@ -842,10 +898,10 @@ function go(n){
   e.querySelectorAll('.f').forEach(function(x){ x.classList.remove('show'); });
   if(prevEl){
     prevEl.classList.remove('on');
-    if(!INSTANT){ prevEl.classList.add('out'); setTimeout(function(){ prevEl.classList.remove('out'); }, 360); }
+    if(!INSTANT){ prevEl.classList.add('out'); setTimeout(function(){ prevEl.classList.remove('out'); }, 340); }
   }
   if(INSTANT) e.classList.add('on');
-  else setTimeout(function(){ if(cur === n) e.classList.add('on'); }, prevEl ? 180 : 0);
+  else setTimeout(function(){ if(cur === n) e.classList.add('on'); }, prevEl ? 170 : 0);
   setShade(e.getAttribute('data-shade'));
   $('notes').textContent = e.getAttribute('data-notes') || '';
   updateProg();
@@ -875,7 +931,7 @@ function tick(now){
 
 $('ops').addEventListener('click', function(e){ e.stopPropagation(); });
 $('help').addEventListener('click', function(e){ e.stopPropagation(); $('help').classList.remove('on'); });
-$('stage').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.maplibregl-ctrl')) return; next(); });
+$('stage').addEventListener('click', function(e){ if(e.target.closest && (e.target.closest('.maplibregl-ctrl') || e.target.closest('video'))) return; next(); });
 document.addEventListener('keydown', function(e){
   var k = e.key;
   if(k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); next(); }

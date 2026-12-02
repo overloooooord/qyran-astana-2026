@@ -1,7 +1,7 @@
 # QYRAN — IT FEST 2026 Astana Finals
 
-> **«Ты говоришь — город видит.»**  
-> Суверенный ИИ для 112, ДЧС и ситуационных центров (StartUp Battle, МВЦ EXPO, Астана).
+> **«Зрение для тех, кто спасает.»**  
+> Когда секунды решают жизнь — ни один голос не утонет в шуме. (StartUp Battle, МВЦ EXPO, Астана).
 
 - **Живая 3D-презентация (GitHub Pages, 12 слайдов Cinema V4):** https://overloooooord.github.io/qyran-astana-2026/
 - **Финальная PDF-презентация (ровно 12 слайдов 16:9):** `QYRAN_ITFEST2026_Top1_12Slides.pdf`
