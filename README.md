@@ -5,6 +5,7 @@
 
 ## Быстрые ссылки (удобно с телефона)
 - **🌐 Живая 3D-презентация (GitHub Pages, 12 слайдов Cinema V5 + видео):** https://overloooooord.github.io/qyran-astana-2026/
+- **📊 Финальная презентация PowerPoint со встроенным видео (12 слайдов PPTX):** [`QYRAN_ITFEST2026_Top1_12Slides.pptx`](./QYRAN_ITFEST2026_Top1_12Slides.pptx)
 - **📄 Финальная презентация PDF (12 слайдов 16:9):** [`QYRAN_ITFEST2026_Top1_12Slides.pdf`](./QYRAN_ITFEST2026_Top1_12Slides.pdf)
 - **🎙 Текст защиты на 4:45 + Q&A:** [`SPEECH_TOP1_5MIN.md`](./SPEECH_TOP1_5MIN.md) · [`SPEECH_TOP1_5MIN.pdf`](./SPEECH_TOP1_5MIN.pdf)
 - **✈️ План подготовки с телефона на 2 часа в самолёте:** [`FLIGHT_PREP_PHONE.md`](./FLIGHT_PREP_PHONE.md) · [`FLIGHT_PREP_PHONE.pdf`](./FLIGHT_PREP_PHONE.pdf)
