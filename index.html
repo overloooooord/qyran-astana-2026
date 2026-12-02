@@ -3,245 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QYRAN - IT FEST 2026 Astana EXPO</title>
+<title>QYRAN — Ты говоришь, город видит · IT FEST 2026 Astana EXPO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/maplibre-gl.css">
 <script src="assets/maplibre-gl.js"></script>
 <style>
-:root{--red:#ff3b30;--amber:#ffb020;--ink:#f5f5f4;--mut:#a1a1aa;--bg:#07090d;--line:rgba(255,255,255,.14)}
+:root{
+  --red:#ff3b30;
+  --amber:#ffb020;
+  --green:#22c55e;
+  --ink:#f5f5f4;
+  --mut:#a1a1aa;
+  --bg:#06080c;
+  --card:rgba(16,20,29,.90);
+  --line:rgba(255,255,255,.13);
+}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 #stage{position:fixed;inset:0;cursor:default}
-#map{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#141a26 0%,#07090d 70%)}
-body.nomap #map{background:radial-gradient(ellipse at 50% 60%,#1a2130 0%,#07090d 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 60px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 60px)}
-.maplibregl-ctrl-attrib{opacity:.32}
-.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
-#shL{background:linear-gradient(90deg,rgba(7,9,13,.94) 0%,rgba(7,9,13,.76) 40%,rgba(7,9,13,0) 72%)}
-#shF{background:rgba(7,9,13,.84);backdrop-filter:blur(2px)}
-#shD{background:linear-gradient(90deg,rgba(7,9,13,.84) 0%,rgba(7,9,13,0) 42%)}
-#shC{background:radial-gradient(ellipse at center,rgba(7,9,13,.5) 0%,rgba(7,9,13,.93) 76%)}
+#map{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 55%,#141a26 0%,#06080c 72%)}
+body.nomap #map{
+  background:
+    radial-gradient(ellipse at 55% 55%,#1a2234 0%,#06080c 72%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);
+}
+.maplibregl-ctrl-attrib{opacity:.28;font-size:10px}
+.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .75s ease}
+#shL{background:linear-gradient(90deg,rgba(6,8,12,.95) 0%,rgba(6,8,12,.78) 42%,rgba(6,8,12,.06) 74%)}
+#shF{background:rgba(6,8,12,.76);backdrop-filter:blur(2px)}
+#shD{background:linear-gradient(90deg,rgba(6,8,12,.86) 0%,rgba(6,8,12,0) 44%)}
+#shC{background:radial-gradient(ellipse at center,rgba(6,8,12,.45) 0%,rgba(6,8,12,.94) 76%)}
 .sh.on{opacity:1}
-#vign{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.78)}
+#vign{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.80)}
 
-/* progress bar */
-#prog{position:absolute;top:14px;left:20px;right:20px;display:flex;gap:6px;z-index:30;pointer-events:none}
-#prog span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
-#prog span i{display:block;height:100%;width:0;background:#fff;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* Stories-style progress bar (matching QYRAN_pitch.pdf) */
+#prog{position:absolute;top:16px;left:24px;right:24px;display:flex;gap:6px;z-index:30;pointer-events:none}
+#prog span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.17);overflow:hidden}
+#prog span i{display:block;height:100%;width:0;background:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 #prog span.done i{width:100%}
 #prog span.cur i{background:var(--red)}
-#brand{position:absolute;top:30px;left:24px;z-index:30;font:700 13px/1 Unbounded,Inter,sans-serif;letter-spacing:3px;opacity:.8;pointer-events:none}
+#brand{position:absolute;top:32px;left:26px;z-index:30;font:700 13px/1 Unbounded,Inter,sans-serif;letter-spacing:3.5px;opacity:.85;pointer-events:none}
 #brand b{color:var(--red)}
-#pageN{position:absolute;top:30px;right:24px;z-index:30;font:600 12px/1 Inter,sans-serif;color:var(--mut);letter-spacing:1px;pointer-events:none}
+#pageN{position:absolute;top:32px;right:26px;z-index:30;font:600 12px/1 Inter,sans-serif;color:var(--mut);letter-spacing:1.2px;pointer-events:none}
 
-/* wipe transition */
-#wipe{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
-#wipe i{position:absolute;top:-10%;bottom:-10%;width:34vw;left:-40vw;transform:skewX(-18deg);background:linear-gradient(90deg,rgba(255,59,48,0),rgba(255,59,48,.55) 45%,rgba(255,255,255,.9) 50%,rgba(255,59,48,.55) 55%,rgba(255,59,48,0));mix-blend-mode:screen;opacity:0}
-#wipe.go i{animation:wipe .7s cubic-bezier(.6,0,.3,1)}
-@keyframes wipe{0%{left:-40vw;opacity:1}100%{left:110vw;opacity:1}}
-
-/* slides */
+/* Subtle cinematic transition */
 #slides{position:absolute;inset:0;z-index:20;pointer-events:none}
 .slide{position:absolute;inset:0;display:none}
 .slide.on,.slide.out{display:block}
-.box{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(48vw,880px)}
-.slide.center .box{left:50%;transform:translate(-50%,-50%);width:min(86vw,1380px);text-align:center}
-.slide.bottom .box{top:auto;bottom:8vh;transform:none}
-.slide.center.bottom .box{transform:translateX(-50%)}
-.slide.out .inner{animation:outA .45s ease-in forwards}
-@keyframes outA{to{opacity:0;transform:scale(.95) translateY(-24px);filter:blur(12px)}}
-.a{opacity:0;transform:translateY(30px);filter:blur(10px)}
-.slide.on .a,.slide.out .a{animation:inA .75s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 90ms + 100ms)}
+.box{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(48vw,900px)}
+.slide.center .box{left:50%;transform:translate(-50%,-50%);width:min(88vw,1440px);text-align:center}
+.slide.out .inner{animation:outA .36s ease-in forwards}
+@keyframes outA{to{opacity:0;transform:scale(.97) translateY(-16px);filter:blur(8px)}}
+.a{opacity:0;transform:translateY(24px);filter:blur(6px)}
+.slide.on .a,.slide.out .a{animation:inA .65s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 80ms + 80ms)}
 @keyframes inA{to{opacity:1;transform:none;filter:none}}
-.f{display:none;opacity:0;transform:translateY(24px);filter:blur(8px)}
-.f.show{display:block;animation:inA .65s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 90ms)}
+.f{display:none;opacity:0;transform:translateY(20px);filter:blur(6px)}
+.f.show{display:block;animation:inA .55s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--d,0) * 80ms)}
 .f.show.flexrow{display:flex}
 .f.show.grid{display:grid}
 .gone{display:none!important}
 body.instant .a,body.instant .f.show{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 body.instant .sh{transition:none!important}
+body.instant .hint{display:none!important}
 
-.kick{font:700 clamp(11px,1vw,15px)/1.3 Inter,sans-serif;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:18px}
-h1{font:800 clamp(34px,4.4vw,82px)/1.03 Unbounded,Inter,sans-serif;margin:0 0 18px;letter-spacing:-1px}
-h2{font:700 clamp(24px,2.8vw,50px)/1.12 Unbounded,Inter,sans-serif;margin:18px 0 0;letter-spacing:-.5px}
+/* Typography — massive, crisp, readable from 30 meters */
+.kick{font:700 clamp(11px,.95vw,15px)/1.3 Inter,sans-serif;letter-spacing:3.2px;color:var(--red);text-transform:uppercase;margin-bottom:18px}
+h1{font:800 clamp(36px,4.6vw,84px)/1.03 Unbounded,Inter,sans-serif;margin:0 0 18px;letter-spacing:-1.2px}
+h2{font:700 clamp(24px,2.7vw,48px)/1.14 Unbounded,Inter,sans-serif;margin:16px 0 0;letter-spacing:-.5px}
 .red{color:var(--red)}
 .amber{color:var(--amber)}
-.sub{font:500 clamp(16px,1.45vw,25px)/1.4 Inter,sans-serif;color:#d4d4d8;margin:10px 0 0}
-.logo{font:800 clamp(70px,12vw,220px)/.9 Unbounded,Inter,sans-serif;letter-spacing:clamp(4px,1.2vw,22px);background:linear-gradient(180deg,#fff 30%,#ffb3ad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 80px rgba(255,59,48,.35)}
-.hint{margin-top:42px;font:600 13px/1 Inter,sans-serif;color:var(--mut);letter-spacing:2.5px;text-transform:uppercase}
-.slide.on .hint{animation:inA .75s forwards,blink 1.6s 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.threatwords{font:800 clamp(20px,2.1vw,36px)/1.25 Unbounded,Inter,sans-serif;margin-top:10px}
-.threatwords .a{display:inline-block;margin-right:.3em}
-.chip{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:10px 18px;border:1px solid rgba(255,59,48,.5);border-radius:999px;background:rgba(255,59,48,.1);font:600 clamp(13px,1.05vw,17px)/1 Inter,sans-serif}
-.chip b{font-size:1.25em;color:var(--red);font-variant-numeric:tabular-nums}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,59,48,.7);animation:dp 1.4s infinite}
-@keyframes dp{100%{box-shadow:0 0 0 14px rgba(255,59,48,0)}}
+.green{color:var(--green)}
+.sub{font:500 clamp(17px,1.5vw,27px)/1.4 Inter,sans-serif;color:#d4d4d8;margin:12px 0 0}
+.logo{
+  font:800 clamp(76px,12.5vw,224px)/.92 Unbounded,Inter,sans-serif;
+  letter-spacing:clamp(4px,1.1vw,20px);
+  background:linear-gradient(180deg,#ffffff 34%,#ffb8b2 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 42px rgba(255,59,48,.34));
+}
+.tagline{font:700 clamp(22px,2.5vw,44px)/1.2 Unbounded,Inter,sans-serif;color:#fff;margin-top:22px;letter-spacing:-.5px}
+.hint{margin-top:46px;font:600 13px/1 Inter,sans-serif;color:var(--mut);letter-spacing:2.5px;text-transform:uppercase}
+.slide.on .hint{animation:inA .7s forwards,blink 1.6s 1.2s infinite}
+@keyframes blink{50%{opacity:.28}}
 
-.bubble{margin-top:22px;border:1px solid var(--line);background:rgba(15,18,26,.88);border-radius:14px;padding:15px 18px;max-width:660px}
-.bubble .bh{font:700 12px/1 Inter,sans-serif;letter-spacing:2px;color:var(--amber);margin-bottom:10px}
-.bubble .bt{font:600 clamp(18px,1.65vw,28px)/1.3 Inter,sans-serif;min-height:1.3em}
+/* Hook radio bubble */
+.bubble{margin-top:24px;border:1px solid rgba(255,176,32,.35);background:rgba(13,17,25,.92);border-radius:16px;padding:18px 22px;max-width:720px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.bubble .bh{font:700 12px/1 Inter,sans-serif;letter-spacing:2.2px;color:var(--amber);margin-bottom:10px;text-transform:uppercase}
+.bubble .bt{font:700 clamp(19px,1.75vw,31px)/1.32 Inter,sans-serif;color:#fff;min-height:1.35em}
 .bubble .bt::after{content:'▍';color:var(--red);animation:blink .8s infinite}
-.q{color:#fff}
+body.instant .bubble .bt::after{display:none}
+.q{color:#fff;margin-top:26px}
 
-.chain{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:34px 0 10px}
-.step{border:1px solid var(--line);background:rgba(20,24,33,.92);border-radius:14px;padding:16px 20px;font:600 clamp(14px,1.2vw,20px)/1.25 Inter,sans-serif;min-width:170px}
-.step small{display:block;color:var(--mut);font:500 12px/1.3 Inter,sans-serif;margin-top:6px}
-.arr{font-size:clamp(20px,2vw,32px);color:var(--red)}
-.sw{margin-top:22px;font:800 clamp(40px,5.6vw,96px)/1 Unbounded,Inter,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
-.sw small{display:block;font:600 13px/1 Inter,sans-serif;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-top:10px}
-.slam{font:800 clamp(38px,5.4vw,94px)/1.02 Unbounded,Inter,sans-serif;margin-top:28px}
-.slam.show{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes slam{0%{opacity:0;transform:scale(2);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+/* Causal chain (Slide 3) */
+.chain{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:38px 0 12px}
+.step{flex:1;max-width:290px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 20px;text-align:left}
+.step .sn{font:800 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--red);margin-bottom:10px}
+.step strong{display:block;font:700 clamp(18px,1.5vw,25px)/1.18 Unbounded,Inter,sans-serif;color:#fff}
+.step small{display:block;color:var(--mut);font:500 clamp(13px,1.05vw,16px)/1.35 Inter,sans-serif;margin-top:8px}
+.step.end{border-color:rgba(255,59,48,.6);background:rgba(48,14,16,.78)}
+.arr{align-self:center;font-size:clamp(20px,1.8vw,30px);color:var(--red);font-weight:700}
+.slam{font:800 clamp(30px,3.6vw,64px)/1.08 Unbounded,Inter,sans-serif;margin-top:34px}
 
-.flow{align-items:stretch;justify-content:center;gap:0;margin-top:34px}
-.node{border:1px solid var(--line);background:rgba(20,24,33,.92);border-radius:16px;padding:18px 20px;min-width:0;flex:0 1 225px;text-align:left}
-.node .tagn{font:800 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
-.node span{display:block;font:700 clamp(16px,1.35vw,22px)/1.2 Inter,sans-serif}
-.node small{display:block;color:var(--mut);font:500 13.5px/1.35 Inter,sans-serif;margin-top:7px}
-.conn{width:clamp(18px,3.2vw,60px);flex:none;align-self:center;height:2px;background:linear-gradient(90deg,rgba(255,59,48,.2),rgba(255,59,48,.9));position:relative}
+/* Stat pills (Slide 4) */
+.statrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid rgba(255,59,48,.48);border-radius:999px;background:rgba(16,20,29,.90);font:600 clamp(14px,1.15vw,19px)/1 Inter,sans-serif;color:#e4e4e7}
+.chip b{font:800 1.15em Unbounded,Inter,sans-serif;color:#fff}
+.chip.r b{color:var(--red)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+
+/* Offer flow (Slide 5) */
+.flow{align-items:stretch;justify-content:center;gap:0;margin-top:36px}
+.node{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px 24px;flex:0 1 320px;text-align:left}
+.node .tagn{font:800 11px/1 Inter,sans-serif;letter-spacing:2.2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+.node span{display:block;font:700 clamp(18px,1.55vw,26px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
+.node small{display:block;color:var(--mut);font:500 clamp(13.5px,1.05vw,16.5px)/1.4 Inter,sans-serif;margin-top:8px}
+.conn{width:clamp(24px,3.6vw,64px);flex:none;align-self:center;height:2px;background:linear-gradient(90deg,rgba(255,59,48,.25),rgba(255,59,48,.95));position:relative}
 .conn::after{content:'';position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:run 1.3s linear infinite}
+body.instant .conn::after{left:calc(50% - 6px);animation:none}
 @keyframes run{to{left:calc(100% - 12px)}}
-.badge{display:inline-block;margin-top:30px;padding:13px 26px;border-radius:999px;background:var(--red);color:#fff;font:800 clamp(15px,1.4vw,24px)/1 Unbounded,Inter,sans-serif}
-.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.badges span{border:1px solid rgba(255,176,32,.48);color:var(--amber);border-radius:999px;padding:8px 15px;font:600 14px/1 Inter,sans-serif}
-.badges span.r{border-color:rgba(255,59,48,.55);color:#fca5a5;background:rgba(255,59,48,.08)}
+.badge{display:inline-block;margin-top:34px;padding:15px 34px;border-radius:999px;background:var(--red);color:#fff;font:800 clamp(16px,1.5vw,26px)/1 Unbounded,Inter,sans-serif;box-shadow:0 12px 36px rgba(255,59,48,.38)}
 
-.kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px auto 0;max-width:min(80vw,1000px)}
-.kpi3 .kcard{border:1px solid var(--line);background:rgba(20,24,33,.92);border-radius:14px;padding:16px 20px;text-align:left}
-.kpi3 .kcard small{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:8px}
-.kpi3 .kcard strong{display:block;font:800 clamp(26px,2.8vw,44px)/1 Unbounded,Inter,sans-serif;color:#fff;margin-bottom:6px}
-.kpi3 .kcard strong.red{color:var(--red)}
-.kpi3 .kcard span{display:block;font:600 14px/1.3 Inter,sans-serif;color:#d4d4d8}
+/* Big 4-KPI grid (Slide 7) */
+.kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px auto 0;max-width:1380px}
+.kbox{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:24px 22px;text-align:left}
+.kbox.hi{border-color:rgba(255,59,48,.58);background:rgba(46,14,16,.76)}
+.kbox small{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:12px}
+.kbox strong{display:block;font:800 clamp(26px,2.45vw,42px)/1.05 Unbounded,Inter,sans-serif;color:#fff;margin-bottom:10px;white-space:nowrap}
+.kbox strong.red{color:var(--red)}
+.kbox strong .oldv{font-size:.48em;font-weight:700;color:rgba(255,255,255,.46);text-decoration:line-through;text-decoration-color:rgba(255,59,48,.8);margin-right:8px;vertical-align:middle}
+.kbox span{display:block;font:500 clamp(13px,1.02vw,16px)/1.35 Inter,sans-serif;color:#d4d4d8}
+.repstrip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.repstrip span{border:1px solid var(--line);background:rgba(12,15,22,.92);border-radius:999px;padding:9px 18px;font:600 clamp(13px,1vw,16px)/1 Inter,sans-serif;color:#e4e4e7}
+.repstrip b{color:var(--green)}
+.repstrip s{color:#f87171;text-decoration-color:rgba(248,113,113,.65)}
 
-table.cmp{margin:22px auto 0;border-collapse:separate;border-spacing:0;font:600 clamp(14px,1.25vw,20px)/1.2 Inter,sans-serif;min-width:min(80vw,1000px)}
-table.cmp th,table.cmp td{padding:14px 22px;border-bottom:1px solid var(--line);text-align:left}
-table.cmp th{color:var(--mut);font-weight:600;font-size:.78em;letter-spacing:1.2px;text-transform:uppercase}
-table.cmp td.q,table.cmp th.q{background:rgba(255,59,48,.14);color:#fff}
-table.cmp th.q{color:var(--red);font:800 1em Unbounded,Inter,sans-serif;letter-spacing:2px}
-table.cmp td.no{color:#71717a}
-
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;text-align:left}
-.col{border:1px solid var(--line);background:rgba(20,24,33,.92);border-radius:16px;padding:18px 20px;position:relative}
-.col .n{font:800 12px/1 Inter,sans-serif;color:var(--red);letter-spacing:2px;margin-bottom:10px}
-.col span{display:block;font:700 clamp(17px,1.45vw,25px)/1.18 Unbounded,Inter,sans-serif}
-.col small{display:block;color:var(--mut);font:500 14px/1.35 Inter,sans-serif;margin-top:8px}
+/* 3-column big impact cards (Slides 8, 10, 11) */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;text-align:left}
+.col{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:24px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.col .n{font:800 12px/1 Inter,sans-serif;color:var(--red);letter-spacing:2.2px;text-transform:uppercase;margin-bottom:12px}
+.col .big{font:800 clamp(24px,2.4vw,42px)/1.05 Unbounded,Inter,sans-serif;color:#fff;margin-bottom:10px}
+.col .big.red{color:var(--red)}
+.col span{display:block;font:700 clamp(17px,1.45vw,24px)/1.22 Unbounded,Inter,sans-serif;color:#fff}
+.col small{display:block;color:#d4d4d8;font:500 clamp(13.5px,1.05vw,16.5px)/1.42 Inter,sans-serif;margin-top:10px}
 .col.now{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
-.lbl{font:700 12px/1 Inter,sans-serif;letter-spacing:3px;color:var(--mut);text-transform:uppercase;margin-top:26px;text-align:left}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.badges span{border:1px solid rgba(255,176,32,.48);background:rgba(16,20,29,.88);color:var(--amber);border-radius:999px;padding:9px 18px;font:600 clamp(13px,1vw,16px)/1 Inter,sans-serif}
+.badges span.r{border-color:rgba(255,59,48,.58);color:#fecaca;background:rgba(255,59,48,.12)}
 
-/* team cards matching original QYRAN_pitch.pdf Slide 13 */
-.team-stack{display:flex;flex-direction:column;gap:12px;margin-top:22px;max-width:740px}
-.tcard{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:rgba(16,20,28,.93);border-radius:16px;padding:14px 18px}
-.tcard img.photo{width:70px;height:70px;border-radius:14px;object-fit:cover;border:2px solid var(--red);flex:none}
-.tcard .tname{font:700 19px/1.2 Inter,sans-serif;color:#fff}
-.tcard .trole{font:700 11.5px/1.3 Inter,sans-serif;letter-spacing:1.4px;color:var(--red);text-transform:uppercase;margin-top:3px}
-.tcard .tbio{font:500 13.5px/1.35 Inter,sans-serif;color:#a1a1aa;margin-top:4px}
-.studio-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;max-width:740px;border:1px solid rgba(255,59,48,.45);background:rgba(16,20,28,.95);border-radius:16px;padding:12px 18px}
-.studio-row .st-title{font:800 16px/1.2 Unbounded,Inter,sans-serif;color:#fff}
-.studio-row .st-sub{font:500 13px/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:3px}
+/* Prize bar (Slide 11) */
+.prizebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;text-align:left;border:1px solid rgba(255,176,32,.42);background:rgba(28,22,12,.85);border-radius:16px;padding:18px 22px}
+.prizebar .ph{grid-column:1 / -1;font:700 12px/1 Inter,sans-serif;letter-spacing:2.4px;color:var(--amber);text-transform:uppercase;margin-bottom:4px}
+.prizebar div.pitem strong{display:block;font:800 clamp(18px,1.5vw,26px)/1.1 Unbounded,Inter,sans-serif;color:#fff}
+.prizebar div.pitem small{display:block;color:#d4d4d8;font:500 clamp(13px,1vw,15px)/1.35 Inter,sans-serif;margin-top:4px}
+
+/* Comparison table (Slide 9 — ultra-clean like QYRAN_pitch.pdf) */
+table.cmp{margin:30px auto 0;border-collapse:separate;border-spacing:0;font:600 clamp(15px,1.3vw,22px)/1.25 Inter,sans-serif;width:min(86vw,1220px);background:rgba(14,18,26,.88);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table.cmp th,table.cmp td{padding:17px 24px;border-bottom:1px solid var(--line);text-align:left}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp th{color:var(--mut);font-weight:700;font-size:.72em;letter-spacing:1.6px;text-transform:uppercase}
+table.cmp td.q,table.cmp th.q{background:rgba(255,59,48,.16);color:#fff;font-weight:700}
+table.cmp th.q{color:var(--red);font:800 .92em Unbounded,Inter,sans-serif;letter-spacing:2px}
+table.cmp td.no{color:#71717a;font-weight:500}
+
+/* Team cards (Slide 12 — matching QYRAN_pitch.pdf Page 13) */
+.team-stack{display:flex;flex-direction:column;gap:14px;margin-top:24px;max-width:780px}
+.tcard{display:flex;align-items:center;gap:18px;border:1px solid var(--line);background:rgba(14,18,26,.94);border-radius:18px;padding:16px 20px}
+.tcard.lead{border-color:rgba(255,59,48,.52)}
+.tcard img.photo{width:84px;height:84px;border-radius:16px;object-fit:cover;border:2px solid var(--red);flex:none}
+.tcard .tname{font:700 22px/1.15 Unbounded,Inter,sans-serif;color:#fff}
+.tcard .trole{font:700 11.5px/1.3 Inter,sans-serif;letter-spacing:1.6px;color:var(--red);text-transform:uppercase;margin-top:4px}
+.tcard .tbio{font:500 14.5px/1.4 Inter,sans-serif;color:#d4d4d8;margin-top:6px}
+.tpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tpills span{font:600 11px/1 Inter,sans-serif;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e4e4e7}
+.final-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;max-width:780px;border:1px solid rgba(255,59,48,.55);background:rgba(16,18,26,.96);border-radius:18px;padding:14px 20px}
+.final-bar .fquote{font:800 clamp(18px,1.55vw,25px)/1.2 Unbounded,Inter,sans-serif;color:#fff}
+.final-bar .fsub{font:500 13.5px/1.35 Inter,sans-serif;color:#d4d4d8;margin-top:5px}
 .qrs{display:flex;gap:12px;flex:none}
 .qrs figure{margin:0;text-align:center}
-.qrs img{width:62px;height:62px;background:#fff;padding:3px;border-radius:8px;display:block}
+.qrs img{width:64px;height:64px;background:#fff;padding:3px;border-radius:8px;display:block}
 .qrs figcaption{font:600 10px/1.2 Inter,sans-serif;color:var(--mut);margin-top:4px}
 
-.quote-pill{display:inline-block;border:1px solid var(--line);background:rgba(14,17,24,.92);border-left:3px solid var(--red);border-radius:12px;padding:14px 24px;margin-bottom:22px;max-width:940px;text-align:left}
-.quote-pill p{margin:0;font:600 clamp(16px,1.5vw,24px)/1.35 Inter,sans-serif;color:#fff}
-.quote-pill small{display:block;margin-top:6px;font:600 12px/1 Inter,sans-serif;letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
-.final{font:800 clamp(32px,4.2vw,76px)/1.05 Unbounded,Inter,sans-serif;margin-top:6px}
-.contact{margin-top:18px;color:var(--mut);font:600 15px/1 Inter,sans-serif;letter-spacing:1px}
-
-/* incidents on map */
+/* Map markers & HUD (Slide 6) */
 .inc{position:relative;width:22px;height:22px;cursor:pointer}
 .inc .pulse{position:absolute;inset:0;border-radius:50%;background:rgba(255,59,48,.55);animation:pulse 1.6s ease-out infinite}
-.inc .core{position:absolute;inset:5px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 18px var(--red);animation:pop .55s cubic-bezier(.2,1.7,.4,1)}
-.inc .tag{position:absolute;left:28px;top:-4px;white-space:nowrap;background:rgba(10,12,18,.92);color:#fff;font:700 13px/1.2 Inter,sans-serif;padding:5px 9px;border-radius:7px;border-left:3px solid var(--red);animation:tagin .5s .15s both}
-.inc.closed .core{background:#6b7280;box-shadow:none}
-.inc.closed .pulse{display:none}
-.inc.closed .tag{border-left-color:#6b7280;color:#d1d5db}
-@keyframes pulse{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.6);opacity:0}}
-@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
-@keyframes tagin{0%{opacity:0;transform:translateX(-8px)}100%{opacity:1;transform:none}}
-.sq{font:700 12px/1 Inter,sans-serif;color:#e5e7eb;background:rgba(10,12,18,.72);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:3px 6px;pointer-events:none}
-
-.toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:35;background:var(--red);color:#fff;font:800 clamp(15px,1.45vw,23px)/1.2 Inter,sans-serif;padding:12px 20px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none;max-width:78vw;text-align:center}
-.toast.show{display:block;animation:tin .3s ease-out}
+body.instant .inc .pulse{animation:none;transform:scale(1.8);opacity:.35}
+.inc .core{position:absolute;inset:5px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 18px var(--red)}
+.inc .tag{position:absolute;left:28px;top:-4px;white-space:nowrap;background:rgba(10,12,18,.93);color:#fff;font:700 13px/1.2 Inter,sans-serif;padding:5px 10px;border-radius:7px;border-left:3px solid var(--red)}
+@keyframes pulse{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.4);opacity:0}}
+.toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:35;background:var(--red);color:#fff;font:800 clamp(15px,1.45vw,22px)/1.2 Inter,sans-serif;padding:12px 22px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55);display:none;max-width:78vw;text-align:center}
+.toast.show{display:block}
 .toast.ok{background:#15803d}
-@keyframes tin{from{transform:translate(-50%,-14px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 
-/* live demo panel */
-#demo{position:absolute;right:22px;top:56px;bottom:22px;width:min(410px,34vw);z-index:25;display:none;flex-direction:column;gap:10px;background:rgba(10,12,18,.93);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:auto}
-#demo.on{display:flex;animation:panin .6s cubic-bezier(.2,.85,.2,1)}
-@keyframes panin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+/* Ops HUD (Slide 6) */
+#ops{position:absolute;right:26px;top:64px;bottom:26px;width:min(420px,34vw);z-index:25;display:none;flex-direction:column;gap:10px;background:rgba(10,12,18,.94);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:auto}
+#ops.on{display:flex}
 .dhead{display:flex;justify-content:space-between;align-items:center;font:600 12px/1.2 Inter,sans-serif;color:var(--mut)}
 .live{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 Inter,sans-serif;letter-spacing:2px;color:#fff;background:var(--red);padding:6px 10px;border-radius:6px}
-.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-.gpustrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.gpustrip div{background:#0b0d12;border:1px solid #27272a;border-radius:8px;padding:7px 8px}
-.gpustrip small{display:block;font:600 9.5px/1 Inter,sans-serif;letter-spacing:1px;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
-.gpustrip b{font:800 15px/1 Unbounded,Inter,sans-serif;color:#fff}
-.gpustrip b.r{color:var(--red)}
-.drow{display:flex;gap:10px;align-items:center}
-.mic{width:56px;height:56px;border-radius:50%;border:2px solid #52525b;background:#18181b;color:#fff;font-size:22px;cursor:pointer;flex:none}
-.mic.on{background:var(--red);border-color:#fecaca;animation:micp 1.4s infinite}
-@keyframes micp{0%{box-shadow:0 0 0 0 rgba(255,59,48,.6)}100%{box-shadow:0 0 0 18px rgba(255,59,48,0)}}
-.heardbox{flex:1;min-width:0;background:#0b0d12;border:1px solid #27272a;border-radius:10px;padding:8px 10px}
-.heardbox small,.parsed small{display:block;color:var(--mut);font:600 10px/1 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
-#heard{font:600 14px/1.3 Inter,sans-serif;min-height:18px}
-.parsed{font:600 13.5px/1.35 Inter,sans-serif;padding:0 2px}
-.parsed.err{color:#fca5a5}
-input[type=text],select{background:#0b0d12;color:#f4f4f5;border:1px solid #3f3f46;border-radius:8px;padding:8px 10px;font:500 12.5px Inter,sans-serif}
-input[type=text]{flex:1;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font:500 11px/1.2 Inter,sans-serif;border:1px dashed #52525b;color:#d4d4d8;border-radius:999px;padding:5px 9px;cursor:pointer}
-.chips span:hover{border-color:var(--red)}
-.feed{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;min-height:60px}
-.fi{background:#111318;border:1px solid #27272a;border-left:4px solid var(--red);border-radius:8px;padding:8px 10px;font:500 12px/1.35 Inter,sans-serif;cursor:pointer}
-.fi.closed{border-left-color:#6b7280;opacity:.6}
-.fi b{font-size:13px}
-.fi .m{color:#d4d4d8}
-.fi .qq{color:var(--mut);font-style:italic}
-.empty{color:#71717a;font:500 12px/1.4 Inter,sans-serif;text-align:center;padding:14px}
-.dfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 12px Inter,sans-serif;color:#d4d4d8}
-button.b{background:#18181b;color:#f4f4f5;border:1px solid #3f3f46;border-radius:8px;padding:7px 10px;font:600 12px Inter,sans-serif;cursor:pointer}
-button.b:hover{border-color:#71717a}
-
-/* ops panel */
-#ops{position:absolute;right:22px;top:56px;bottom:22px;width:min(420px,35vw);z-index:25;display:none;flex-direction:column;gap:10px;background:rgba(10,12,18,.94);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:auto}
-#ops.on{display:flex;animation:panin .6s cubic-bezier(.2,.85,.2,1)}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff}
 .okpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.okpi div{background:#0b0d12;border:1px solid #27272a;border-radius:10px;padding:8px 10px}
+.okpi div{background:#0b0d12;border:1px solid #27272a;border-radius:10px;padding:9px 10px}
 .okpi small{display:block;color:var(--mut);font:600 9.5px/1 Inter,sans-serif;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
-.okpi b{font:800 20px/1 Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.okpi b{font:800 21px/1 Unbounded,Inter,sans-serif;font-variant-numeric:tabular-nums}
 .okpi b.r{color:var(--red)}
 .obtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .obtns button{display:flex;align-items:center;gap:8px;text-align:left;background:#15171d;color:#f4f4f5;border:1px solid #3f3f46;border-radius:10px;padding:9px 10px;font:700 12.5px/1.2 Inter,sans-serif;cursor:pointer;transition:all .2s}
 .obtns button:hover{border-color:var(--red);background:#1d1013}
 .obtns button kbd{margin-left:auto;font:600 10px Inter,sans-serif;color:var(--mut);border:1px solid #3f3f46;border-radius:4px;padding:1px 5px}
-.obtns button.done{border-color:#15803d;background:rgba(21,128,61,.2)}
-.osec{color:var(--mut);font:700 10px/1 Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
-.oi{display:flex;gap:8px;align-items:flex-start;background:#111318;border:1px solid #27272a;border-radius:8px;padding:7px 9px;font:500 12px/1.35 Inter,sans-serif}
+.obtns button.done{border-color:#15803d;background:rgba(21,128,61,.24)}
+.osec{color:var(--mut);font:700 10px/1 Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.feed{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;min-height:60px}
+.oi{display:flex;gap:8px;align-items:flex-start;background:#111318;border:1px solid #27272a;border-radius:8px;padding:8px 10px;font:500 12.5px/1.35 Inter,sans-serif}
 .oi .sv{flex:none;font:800 9px/1 Inter,sans-serif;letter-spacing:1px;padding:4px 6px;border-radius:4px;background:#7f1d1d;color:#fecaca}
 .oi .sv.s2{background:#78350f;color:#fde68a}
-.oi .sv.s1{background:#27272a;color:#d4d4d8}
-.oi .sv.ok{background:#14532d;color:#bbf7d0}
 .oi .st{margin-left:auto;flex:none;color:var(--mut);font-size:11px}
-.oi.closed{opacity:.5}
 .olog{max-height:22%;overflow:auto;border-top:1px solid #27272a;padding-top:8px;display:flex;flex-direction:column;gap:4px;font:500 11.5px/1.35 Inter,sans-serif;color:#d4d4d8}
 .olog div b{color:#4ade80;margin-right:6px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;font:600 13px Inter,sans-serif;color:#d4d4d8}
-.legend span::before{content:'';display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.inc.own .core{background:#38bdf8;box-shadow:0 0 18px #38bdf8}
-.inc.own .pulse{background:rgba(56,189,248,.45)}
-.inc.own .tag{border-left-color:#38bdf8}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;font:600 13.5px Inter,sans-serif;color:#d4d4d8}
+.legend span::before{content:'';display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--c)}
 
-/* notes + help */
-#notes{position:absolute;left:0;right:0;bottom:0;z-index:45;background:rgba(0,0,0,.92);border-top:1px solid var(--line);padding:14px 24px;font:500 16px/1.45 Inter,sans-serif;color:#fde68a;display:none}
+/* Notes & Help */
+#notes{position:absolute;left:0;right:0;bottom:0;z-index:45;background:rgba(0,0,0,.92);border-top:1px solid var(--line);padding:14px 26px;font:500 16px/1.45 Inter,sans-serif;color:#fde68a;display:none}
 #notes.on{display:block}
 #help{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.85);display:none;place-items:center}
 #help.on{display:grid}
 #help div{background:#111318;border:1px solid var(--line);border-radius:16px;padding:24px 30px;font:500 15px/1.9 Inter,sans-serif}
 #help b{display:inline-block;min-width:150px;color:var(--red)}
-#mapErr{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:36;background:rgba(127,29,29,.92);color:#fff;border-radius:10px;padding:8px 12px;font:500 13px Inter,sans-serif;display:none}
 </style>
 </head>
 <body>
@@ -253,229 +242,290 @@ button.b:hover{border-color:#71717a}
   <div id="brand">QYR<b>A</b>N</div>
   <div id="pageN"></div>
   <div id="toast" class="toast"></div>
-  <div id="mapErr"></div>
 
   <div id="slides">
 
-    <!-- 0 · Обложка -->
-    <section class="slide center" data-shade="C" data-notes="0:00-0:20 | Привет, я Ералы Абуталифулы, 3 курс КБТУ. Представляю QYRAN: слышит хаос, видит город, выигрывает минуты.">
+    <!-- 01 · ОБЛОЖКА -->
+    <section class="slide center" data-shade="C" data-notes="0:00–0:15 | Пауза 1 сек. Без слов 'я студент'. 'Меня зовут Ералы Абуталифулы. Это QYRAN. Ты говоришь — город видит.' Сразу клик на Слайд 02.">
       <div class="box"><div class="inner">
         <div class="a kick" style="--d:0">IT FEST 2026 · ASTANA EXPO · STARTUP BATTLE</div>
         <div class="a logo" style="--d:1">QYRAN</div>
-        <div class="a sub" style="--d:3">Слышит хаос. Видит город. Выигрывает минуты.</div>
-        <div class="a hint" style="--d:5">нажмите -&gt; чтобы начать</div>
+        <div class="a tagline" style="--d:3">Ты говоришь — <span class="red">город видит.</span></div>
+        <div class="a sub" style="--d:4">Суверенный ИИ для 112, ДЧС и ситуационных центров</div>
+        <div class="a hint" style="--d:6">нажмите -&gt; чтобы начать</div>
       </div></div>
     </section>
 
-    <!-- 1 · Астана и Алматы: масштаб проблемы -->
-    <section class="slide" data-shade="L" data-notes="0:20-0:45 | В Алматы и Астане живет 4.1 млн человек. В сутки более 10 тысяч звонков на 102, 103 и 112. По официальному аудиту за 2025 год только в Астане скорая опоздала почти 40 000 раз.">
+    <!-- 02 · ХУК НА РЕАЛЬНОМ ПРИМЕРЕ -->
+    <section class="slide" data-shade="L" data-notes="0:15–0:42 | 'Представьте: прямо сейчас, в этом самом Павильоне C2, на втором этаже пошёл дым.' Клик -> появляется голос из рации. 'В 112 за минуту падают сотни звонков. Что происходит на пульте?'">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">АСТАНА · 51.09° N · 71.42° E · И АЛМАТЫ</div>
-        <h1 class="a" style="--d:1">Города, где живут<br><span class="red" id="popN">4 100 000+</span><br>человек</h1>
-        <div class="threatwords">
-          <span class="a" style="--d:8">40 000 опозданий скорой за год.</span>
-          <span class="a red" style="--d:12">Только в Астане.</span>
+        <div class="a kick" style="--d:0">ПРЯМО СЕЙЧАС · МВЦ EXPO · ПАВИЛЬОН C2</div>
+        <h1 class="a" style="--d:2">Представьте:<br>это происходит <span class="red">здесь.</span></h1>
+        <div class="f bubble" data-f="1">
+          <div class="bh">🎙 ЭФИР 112 · КАНАЛ ЧС (KK / RU)</div>
+          <div class="bt" id="typeTx"></div>
         </div>
-        <div class="a chip" style="--d:16"><i class="dot"></i><b>10 000+</b> вызовов в сутки · до 40% шум и очереди</div>
+        <h2 class="f q" data-f="2">В 112 летят <span class="red">сотни звонков.</span><br>Что происходит на пульте?</h2>
       </div></div>
     </section>
 
-    <!-- 2 · А теперь здесь: Астана EXPO -->
-    <section class="slide" data-shade="L" data-notes="0:45-1:10 | А теперь здесь: Астана EXPO, здание, в котором мы сейчас сидим. Поступает доклад по рации или 112 на казахском и русском. Сколько минут сегодня тратит Саид в 112, чтобы увидеть это на карте?">
+    <!-- 03 · ПЛАЧЕВНАЯ РЕАЛЬНОСТЬ: ПРИЧИНА -> СЛЕДСТВИЕ -->
+    <section class="slide center" data-shade="F" data-notes="0:42–1:08 | Раскрываем боль: сотни звонков в шуме KK/RU, операторы вбивают руками по 2 минуты, открывают 4 разных окна. Самое страшное — нет живой статистики: город не видит, где системный провал и как его исправить.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:2">АСТАНА · МВЦ EXPO · ПАВИЛЬОН C2</div>
-        <h1 class="a" style="--d:4">А теперь<br><span class="red">здесь.</span></h1>
-        <div class="f bubble" data-f="1"><div class="bh">РАЦИЯ · КАНАЛ 112 (KK / RU)</div><div class="bt" id="typeTx"></div></div>
-        <p class="f sub" data-f="1" style="--d:10">Вот так это выглядит. Через минуту покажу вживую, голосом.</p>
-        <h2 class="f q" data-f="2">Сколько минут тратит Саид в 112 <span class="red">сегодня</span>, чтобы увидеть это на карте?</h2>
-      </div></div>
-    </section>
-
-    <!-- 3 · Проблема Саида -->
-    <section class="slide center" data-shade="F" data-notes="1:10-1:35 | Карты и камеры в городах уже есть, но голос до сих пор разбирают вручную. Саид слушает шумный эфир KK/RU, руками вбивает адрес, открывает 4 окна, а в очереди висят еще 20 звонков.">
-      <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">КАК ЭТО РАБОТАЕТ СЕЙЧАС</div>
-        <h1 class="a" style="--d:1">Между голосом и картой<br>стоит <span class="red">Саид</span></h1>
+        <div class="a kick" style="--d:0">РЕАЛЬНОСТЬ СЕГОДНЯ</div>
+        <h1 class="a" style="--d:1">В момент ЧС город <span class="red">слепой.</span></h1>
         <div class="chain">
-          <div class="a step" style="--d:3">Голос в шуме<small>звонок 112 · рация KK/RU</small></div><div class="a arr" style="--d:4">-&gt;</div>
-          <div class="a step" style="--d:5">Ручной ввод<small>переспрос · карточка</small></div><div class="a arr" style="--d:6">-&gt;</div>
-          <div class="a step" style="--d:7">4 разных экрана<small>карта · камеры · экипажи</small></div><div class="a arr" style="--d:8">-&gt;</div>
-          <div class="a step" style="--d:9;border-color:rgba(255,59,48,.5)"><span class="red">90-120 сек</span><small>потерянные минуты</small></div>
+          <div class="a step" style="--d:3"><div class="sn">01 · ХАОС</div><strong>Сотни звонков</strong><small>паника, шум раций, смесь KK и RU</small></div>
+          <div class="a arr" style="--d:4">→</div>
+          <div class="a step" style="--d:5"><div class="sn">02 · РУЧНОЙ ТРУД</div><strong>Вбивают руками</strong><small>переспрос и ввод адреса: 1.5–2 мин</small></div>
+          <div class="a arr" style="--d:6">→</div>
+          <div class="a step" style="--d:7"><div class="sn">03 · НЕТ КАРТИНЫ</div><strong>4 разных окна</strong><small>карта, камеры, 112 и наряды отдельно</small></div>
+          <div class="a arr" style="--d:8">→</div>
+          <div class="a step end" style="--d:9"><div class="sn">04 · СЛЕПАЯ ЗОНА</div><strong>Нет статистики</strong><small>не ясно, где провал и как исправить</small></div>
         </div>
-        <div class="f slam" data-f="1">×20 <span class="red">звонков</span> в очереди</div>
-        <p class="f sub" data-f="1" style="--d:3">Карты и камеры есть. Но голос до сих пор вводят руками.</p>
+        <div class="f slam" data-f="1">Операторы тонут. <span class="red">Город реагирует вслепую.</span></div>
       </div></div>
     </section>
 
-    <!-- 4 · Решение: QYRAN -->
-    <section class="slide center" data-shade="F" data-notes="1:35-2:00 | Приходит QYRAN. Две локальные нейросети без интернета превращают голос в точку, камеры и маршрут за секунду. Саид работает в 6 раз быстрее: 15 секунд вместо двух минут.">
+    <!-- 04 · ЦИФРЫ КАТАСТРОФЫ (ПОСЛЕ ПРИМЕРА) -->
+    <section class="slide" data-shade="L" data-notes="1:08–1:30 | Вот цена этой слепоты в цифрах: по официальному аудиту только в одной Астане скорая опоздала почти 40 000 раз за год — больше ста опозданий каждый день. 10 000+ вызовов в сутки, а живой голосовой аналитики — ноль.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">РЕШЕНИЕ</div>
-        <div class="a logo" style="--d:1">QYRAN</div>
-        <h2 class="a" style="--d:3">Слышит хаос. <span class="red">Видит город.</span></h2>
+        <div class="a kick" style="--d:0">ЦЕНА ПРОБЛЕМЫ · АСТАНА И АЛМАТЫ</div>
+        <h1 class="a" style="--d:1"><span class="red">40 000</span> опозданий<br>скорой за год.</h1>
+        <h2 class="a" style="--d:3">Только в одной Астане.</h2>
+        <p class="a sub" style="--d:4">Больше 108 опозданий каждый день · официальный аудит 2025</p>
+        <div class="a statrow" style="--d:6">
+          <div class="chip"><i class="dot"></i><b>4.1 млн+</b> жителей</div>
+          <div class="chip"><b>10 000+</b> вызовов в сутки</div>
+          <div class="chip r"><b>0</b> живой голосовой статистики</div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 05 · ЧТО МЫ ПРЕДЛАГАЕМ: QYRAN -->
+    <section class="slide center" data-shade="F" data-notes="1:30–1:55 | Чётко: ЧТО мы предлагаем. QYRAN — это локальный ИИ-слой поверх 112 и раций. Превращает голос в 3D-карту, маршруты и живую статистику города. За полсекунды вместо двух минут.">
+      <div class="box"><div class="inner">
+        <div class="a kick" style="--d:0">ЧТО МЫ ПРЕДЛАГАЕМ</div>
+        <div class="a logo" style="--d:1;font-size:clamp(64px,9.5vw,168px)">QYRAN</div>
+        <p class="a sub" style="--d:2;color:#fff;font-weight:600;max-width:1020px;margin:14px auto 0">ИИ-слой поверх 112 и раций: превращает хаос эфира в <span class="red">3D-карту</span> и <span class="red">статистику города.</span></p>
         <div class="f flexrow flow" data-f="1">
-          <div class="node"><div class="tagn">01 · ЭФИР</div><span>Голос KK + RU</span><small>112 · рация · шумоподавление 300-3400 Гц</small></div>
+          <div class="node"><div class="tagn">01 · ГОЛОС</div><span>112 и рации</span><small>казахский + русский прямо в радиошуме</small></div>
           <div class="conn"></div>
-          <div class="node"><div class="tagn">02 · GPU ИИ</div><span>Whisper + mDeBERTa</span><small>локально на RTX 4050 · 2.1 ГБ VRAM · 0 облака</small></div>
+          <div class="node"><div class="tagn">02 · ЛОКАЛЬНЫЙ ИИ</div><span>Понимает смысл</span><small>что, где, этаж, люди и приоритет</small></div>
           <div class="conn"></div>
-          <div class="node"><div class="tagn">03 · ПУЛЬТ</div><span>3D-карта и маршрут</span><small>камеры · 3D-здание · OSRM · 1 клик Саида</small></div>
+          <div class="node"><div class="tagn">03 · ГОРОД НА ЭКРАНЕ</div><span>3D + Аналитика</span><small>точка, камеры, маршрут OSRM и очаги</small></div>
         </div>
-        <div class="f badge" data-f="1" style="--d:4">&lt; 15 сек · в 6 раз быстрее для Саида</div>
+        <div class="f badge" data-f="1" style="--d:3">0.5 секунды вместо 2 минут ручного ввода</div>
       </div></div>
     </section>
 
-    <!-- 5 · LIVE: Голос -> 3D-карта Астаны + Реальный GPU замер -->
-    <section class="slide" data-shade="D" data-notes="2:00-2:25 | Это не макет, а рабочий GPU MVP. На шумных рациях Астаны ошибки речи упали на 89% (с 28.2% до 3.1%), скорость в 11-18 раз быстрее реального времени, 100% авто-язык KK/RU и 0 облака.">
-      <div class="box" style="width:min(38vw,660px)"><div class="inner">
-        <div class="a kick" style="--d:0">LIVE · GPU MVP · АСТАНА EXPO</div>
-        <h1 class="a" style="--d:1;font-size:clamp(30px,3.6vw,68px)">Говорю,<br><span class="red">и это уже<br>на карте.</span></h1>
-        <p class="a sub" style="--d:3">Ошибок речи <b style="color:#fff">-89%</b> · 11-18x RT · 0 облака.</p>
+    <!-- 06 · ЖИВОЕ 3D-ДЕМО: КАЖДЫЙ ЭТАЖ НА ЭКРАНЕ -->
+    <section class="slide" data-shade="D" data-notes="1:55–2:35 | LIVE ДЕМО! Показываем 3D-здание Павильона C2 по этажам (клавиши 1-6: периметр, эвакуация, скорая) или переключаемся на localhost:8000 (Шквал x5 -> a02.kk -> HITL Enter). Без мышки. Один клик диспетчера.">
+      <div class="box" style="width:min(38vw,680px)"><div class="inner">
+        <div class="a kick" style="--d:0">LIVE · FULL-STACK GPU MVP · EXPO C2</div>
+        <h1 class="a" style="--d:1;font-size:clamp(32px,3.8vw,70px)">Говорю —<br>и каждый этаж<br><span class="red">на экране.</span></h1>
+        <p class="a sub" style="--d:3">Без мышки. Без ручного ввода. Решение в один клик.</p>
+        <div class="a legend" style="--d:5">
+          <span style="--c:#ff3b30">очаг</span>
+          <span style="--c:#ffb020">заблокированы</span>
+          <span style="--c:#fde68a">люди</span>
+          <span style="--c:#22c55e">эвакуированы</span>
+          <span style="--c:#38bdf8">экипажи</span>
+        </div>
       </div></div>
     </section>
 
-    <!-- 6 · Угроза внутри: 3D-здание EXPO C2 -->
-    <section class="slide" data-shade="D" data-notes="2:25-2:45 | Для полиции и спасателей: если пожар или теракт внутри здания, как здесь в EXPO, каждый этаж и камеры открываются на экране. Эвакуация, скорая и группа реагирования в один клик.">
-      <div class="box" style="width:min(38vw,660px)"><div class="inner">
-        <div class="a kick" style="--d:0">СЦЕНАРИЙ · УГРОЗА В ЗДАНИИ · EXPO C2</div>
-        <h1 class="a" style="--d:1;font-size:clamp(28px,3.4vw,64px)">Угроза внутри.<br><span class="red">Каждый этаж на экране.</span></h1>
-        <p class="a sub" style="--d:3">Камеры и доклады по этажам. Решение в один клик.</p>
-        <div class="a legend" style="--d:5"><span style="--c:#ff3b30">угроза</span><span style="--c:#ffb020">заложники</span><span style="--c:#fde68a">люди в здании</span><span style="--c:#22c55e">эвакуированы</span><span style="--c:#38bdf8">свои силы</span></div>
-      </div></div>
-    </section>
-
-    <!-- 7 · Dual-Use: Тактический контур и Кибербезопасность -->
-    <section class="slide" data-shade="D" data-notes="2:45-3:05 | На следующем этапе роадмапа - закрытый Dual-Use контур для критической безопасности и спецопераций. Там цена взлома максимальна: полный air-gap без интернета, контроль человека по Закону РК 230-VIII и SHA-256 защита от подмены.">
-      <div class="box" style="width:min(38vw,660px)"><div class="inner">
-        <div class="a kick" style="--d:0">DUAL-USE · КИБЕРБЕЗОПАСНОСТЬ</div>
-        <h1 class="a" style="--d:1;font-size:clamp(28px,3.4vw,64px)">Десятки докладов в минуту.<br><span class="red">Ни один не теряется.</span></h1>
-        <p class="a sub" style="--d:3">Air-gap · Закон РК № 230-VIII (HITL) · SHA-256 антиподмена.</p>
-        <div class="a legend" style="--d:5"><span style="--c:#ff3b30">угрозы</span><span style="--c:#38bdf8">свои силы</span><span style="--c:#ffb020">линия контура</span><span style="--c:#22c55e">медэвакуация</span></div>
-      </div></div>
-    </section>
-
-    <!-- 8 · Интеграция и Недельная аналитика -->
-    <section class="slide center" data-shade="F" data-notes="3:05-3:25 | Не ломаем Көмек-112 и рации: подключаемся поверх через RoIP и API за 2-3 месяца. А в конце недели локальные open-source модели (HDBSCAN, LightGBM, Qwen) выдают план оптимизации маршрутов и экипажей.">
+    <!-- 07 · РЕАЛЬНЫЙ ИИ: ВЕРИФИЦИРОВАННЫЕ ЗАМЕРЫ GPU -->
+    <section class="slide center" data-shade="F" data-notes="2:35–3:02 | Это не обёртка над ChatGPT и не макет. Реальные замеры на этом ноутбуке (RTX 4060): ошибки речи в шуме упали на 89% (с 28.2% до 3.1%), скорость 20x быстрее реального времени (0.5 сек на клип), 100% авто-язык KK/RU и 0 облака.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">ИНТЕГРАЦИЯ И НЕДЕЛЬНЫЙ АНАЛИЗ</div>
-        <h1 class="a" style="--d:1">Надстройка над связью,<br>которая <span class="red">уже есть</span></h1>
-        <div class="flexrow flow" style="display:flex;flex-wrap:wrap">
-          <div class="a node" style="--d:3"><div class="tagn">СВЯЗЬ</div><span>112 и рации</span><small>Көмек-112 · Motorola</small></div><div class="a conn" style="--d:4"></div>
-          <div class="a node" style="--d:5"><div class="tagn">2-3 МЕС</div><span>RoIP / API</span><small>без замены парка</small></div><div class="a conn" style="--d:6"></div>
-          <div class="a node" style="--d:7"><div class="tagn">ON-PREM</div><span>Локальный ИИ</span><small>Whisper · mDeBERTa</small></div><div class="a conn" style="--d:8"></div>
-          <div class="a node" style="--d:9"><div class="tagn">ПУЛЬТ</div><span>3D и камеры</span><small>маршруты · RTSP</small></div><div class="a conn" style="--d:10"></div>
-          <div class="a node" style="--d:11"><div class="tagn">НЕДЕЛЯ</div><span>ИИ-аналитика</span><small>HDBSCAN · LightGBM</small></div>
+        <div class="a kick" style="--d:0">НЕ ОБЁРТКА НАД CHATGPT · ЗАМЕРЫ НА ЭТОМ НОУТБУКЕ</div>
+        <h1 class="a" style="--d:1">Ошибки речи в шуме<br>упали на <span class="red">89%</span>.</h1>
+        <div class="kpi4 a" style="--d:3">
+          <div class="kbox hi"><small>WER · АСТАНА EXPO</small><strong class="red"><s class="oldv">28.2%</s>3.1%</strong><span>Снижение ошибок на -89.0% в радиошуме</span></div>
+          <div class="kbox"><small>СКОРОСТЬ · RTX 4060</small><strong>20× RT</strong><span>Средняя обработка: 0.5 сек на доклад</span></div>
+          <div class="kbox"><small>АВТО-ЯЗЫК KK / RU</small><strong>100%</strong><span>Перехвачено 2/2 галлюцинаций Whisper</span></div>
+          <div class="kbox"><small>100% ON-PREMISE</small><strong>2.1 ГБ</strong><span>Whisper-v3-turbo + mDeBERTa · 0 облака</span></div>
         </div>
-        <div class="a badges" style="--d:13"><span>Горячие точки на карте</span><span>Прогноз пиков</span><span>-15% холостого пробега</span><span class="r">100% On-Premise РК</span></div>
+        <div class="repstrip a" style="--d:5">
+          <span><s>«дұром»</s> → <b>«дрон»</b></span>
+          <span><s>«дом на крыше»</s> → <b>«дым на крыше»</b></span>
+          <span><s>«мүрт оқшауыланды»</s> → <b>«өрт оқшауланды»</b></span>
+        </div>
       </div></div>
     </section>
 
-    <!-- 9 · Рынок $2.2 млрд и Конкуренты -->
-    <section class="slide center" data-shade="F" data-notes="3:25-3:45 | В США за этот рынок в 2025 уже заплатили 2.2 млрд долларов: Axon купил Prepared за 640 млн и Carbyne за 625 млн, RapidSOS стал единорогом. Но они облачные и на английском. В РК ниша свободна.">
+    <!-- 08 · ПОЧЕМУ СЕЙЧАС? (ИДЕАЛЬНЫЙ ШТОРМ 2026 + ЗАКОН 230-VIII) -->
+    <section class="slide center" data-shade="F" data-notes="3:02–3:30 | Почему именно сейчас? Три сдвига: 1) С 18 января 2026 действует Закон РК 230-VIII 'Об ИИ' — облако запрещено, нужны HITL и аудит, и у нас это уже в коде (SHA-256 + маскирование ИИН). 2) В США сделки по AI-911 уже на $2.2 млрд. 3) Локальные нейросети впервые влезли в 2.1 ГБ VRAM.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">РЫНОК И КОНКУРЕНТЫ</div>
-        <h1 class="a" style="--d:1">В США <span class="red">$2.2 млрд</span>.<br>В Казахстане ниша пуста.</h1>
-        <div class="kpi3 a" style="--d:3">
-          <div class="kcard"><small>КУПЛЕН AXON · 2025</small><strong class="red">$640M</strong><span>Prepared 911 (AI 911)</span></div>
-          <div class="kcard"><small>КУПЛЕН AXON · 2025</small><strong class="red">$625M</strong><span>Carbyne (NG911 AI)</span></div>
-          <div class="kcard"><small>ЕДИНОРОГ · 2025</small><strong>$1.0B</strong><span>RapidSOS Harmony</span></div>
+        <div class="a kick" style="--d:0">ПОЧЕМУ ИМЕННО СЕЙЧАС · 2026</div>
+        <h1 class="a" style="--d:1">Три сдвига открыли <span class="red">окно</span><br>для суверенного ИИ.</h1>
+        <div class="cols">
+          <div class="a col now" style="--d:2">
+            <div>
+              <div class="n">01 · ЗАКОН РК № 230-VIII</div>
+              <div class="big red">18 янв 2026</div>
+              <span>Вступил в силу закон об ИИ</span>
+              <small>Запрет облака для ЧС, обязательный контроль человека (ст. 19), маркировка (ст. 21) и защита ИИН. <b>У нас уже в коде + аудит SHA-256.</b></small>
+            </div>
+          </div>
+          <div class="a col" style="--d:4">
+            <div>
+              <div class="n">02 · ГЛОБАЛЬНАЯ ВОЛНА</div>
+              <div class="big">$2.2 млрд</div>
+              <span>Бум голосового AI-911</span>
+              <small>Axon купил <b>Prepared ($640M)</b> и <b>Carbyne ($625M)</b>, <b>RapidSOS</b> стал единорогом за $1B. Весь мир переводит 112 на ИИ.</small>
+            </div>
+          </div>
+          <div class="a col" style="--d:6">
+            <div>
+              <div class="n">03 · ПРОРЫВ OPEN-WEIGHTS</div>
+              <div class="big">2.1 ГБ</div>
+              <span>SOTA ИИ без облака</span>
+              <small>Впервые распознавание казахского и русского в шуме работает <b>полностью оффлайн</b> на одном сервере внутри страны.</small>
+            </div>
+          </div>
         </div>
-        <table class="cmp a" style="--d:6">
-          <tr><th>Критерий</th><th>US Cloud (Axon / RapidSOS)</th><th class="q">QYRAN</th></tr>
-          <tr><td>Серверы и данные</td><td class="no">облако в США</td><td class="q">100% on-prem в РК</td></tr>
-          <tr><td>Языки и радиошум</td><td class="no">English</td><td class="q">Казахский + Русский (WER -89%)</td></tr>
-          <tr><td>Закон РК № 230-VIII</td><td class="no">не соответствует</td><td class="q">HITL + ст. 21 + SHA-256</td></tr>
+      </div></div>
+    </section>
+
+    <!-- 09 · ПОЧЕМУ НЕ КОНКУРЕНТЫ? -->
+    <section class="slide center" data-shade="F" data-notes="3:30–3:50 | Почему не конкуренты? Көмек-112 и ГИС — это просто карта с ручным вводом. Американские Axon и RapidSOS живут в облаке США, нарушают закон РК и не понимают казахский. QYRAN закрывает всё сразу.">
+      <div class="box"><div class="inner">
+        <div class="a kick" style="--d:0">ПОЧЕМУ НЕ КОНКУРЕНТЫ</div>
+        <h1 class="a" style="--d:1">ГИС — просто карта.<br>Мы <span class="red">оживляем её голосом.</span></h1>
+        <table class="cmp a" style="--d:3">
+          <tr><th></th><th>Көмек-112 / ГИС</th><th>US Cloud (Axon / RapidSOS)</th><th class="q">QYRAN</th></tr>
+          <tr><td>Ввод данных</td><td class="no">руками (2 мин)</td><td>голосом</td><td class="q">голосом (0.5 сек)</td></tr>
+          <tr><td>Казахский в шуме</td><td class="no">нет</td><td class="no">нет (English)</td><td class="q">KK + RU (WER -89%)</td></tr>
+          <tr><td>Где данные</td><td>локально</td><td class="no">облако США</td><td class="q">100% Air-Gap в РК</td></tr>
+          <tr><td>Закон РК № 230-VIII</td><td class="no">нет</td><td class="no">нарушает</td><td class="q">HITL + ст. 21 + SHA-256</td></tr>
+          <tr><td>Живая статистика ЧС</td><td class="no">ручные отчёты</td><td>в облаке</td><td class="q">очаги и прогноз пиков</td></tr>
         </table>
       </div></div>
     </section>
 
-    <!-- 10 · Юнит-экономика и Роадмап -->
-    <section class="slide center" data-shade="F" data-notes="3:45-4:05 | Сам ИИ стоит почти ноль - используем open-source модели локально, расходы только на локальный сервер под камеры. Зарабатываем по модели внедрение плюс годовая подписка на поддержку и обновления. Городу это окупается скоростью доезда, снижением ущерба от пожаров и спасенными жизнями.">
+    <!-- 10 · GOVTECH-МОДЕЛЬ: ВНЕДРЕНИЕ, СТАТИСТИКА И МАСШТАБ -->
+    <section class="slide center" data-shade="F" data-notes="3:50–4:15 | Наш фокус — госсектор и критические объекты. Не ломаем 112 и рации: подключаемся через RoIP-шлюз за $120. Государство впервые получает живую статистику по районам и видит, что исправлять. Заходим через бесплатный 30-дневный теневой пилот -> годовая лицензия.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">ЭКОНОМИКА И РОАДМАП</div>
-        <h1 class="a" style="--d:1">Дешевый запуск.<br><span class="red">Быстрая</span> окупаемость.</h1>
+        <div class="a kick" style="--d:0">ГОССЕКТОР · ВНЕДРЕНИЕ И МАСШТАБ</div>
+        <h1 class="a" style="--d:1">Без замены раций.<br><span class="red">Пилот → Город → Страна.</span></h1>
         <div class="cols">
-          <div class="a col" style="--d:2"><div class="n">01 · СЕБЕСТОИМОСТЬ</div><span>~$0 на ИИ</span><small>Open-source модели локально (Whisper, YOLO, Qwen). Расход только на локальный сервер под камеры.</small></div>
-          <div class="a col" style="--d:3"><div class="n">02 · КАК ЗАРАБАТЫВАЕМ</div><span>Внедрение + подписка</span><small>Разовое подключение к 112 и камерам + ежегодная поддержка и обновления за город или объект.</small></div>
-          <div class="a col" style="--d:4"><div class="n">03 · ОКУПАЕМОСТЬ</div><span>Скорость и жизни</span><small>Быстрее доезд скорой и МЧС · меньше перегрузка 112 · ниже ущерб от пожаров и холостых выездов.</small></div>
+          <div class="a col" style="--d:2">
+            <div>
+              <div class="n">01 · НЕ ЛОМАЕМ 112</div>
+              <span>Надстройка поверх связи</span>
+              <small>Подключаемся к <b>Көмек-112</b>, рациям <b>Motorola / Hytera</b> (шлюз RoIP ~$120) и камерам <b>Сергек</b>.</small>
+            </div>
+          </div>
+          <div class="a col now" style="--d:4">
+            <div>
+              <div class="n">02 · ЧТО ПОЛУЧАЕТ ГОРОД</div>
+              <span>Живая статистика и ROI</span>
+              <small>Акимат и МЧС <b>впервые видят</b> горячие точки, пики нагрузки и где не хватает бригад (<b>-15–20%</b> холостых выездов).</small>
+            </div>
+          </div>
+          <div class="a col" style="--d:6">
+            <div>
+              <div class="n">03 · МОДЕЛЬ B2G + КВАЗИГОС</div>
+              <span>Теневой пилот → Лицензия</span>
+              <small>Бесплатный 30-дневный пилот без риска для пульта → <b>внедрение + годовая лицензия</b> за узел или объект.</small>
+            </div>
+          </div>
         </div>
-        <div class="a lbl" style="--d:6">Дорожная карта</div>
-        <div class="cols">
-          <div class="a col now" style="--d:7"><div class="n">СЕЙЧАС</div><span>Работающий MVP</span><small>Голос -&gt; 3D-карта, 3D-здание и защита данных</small></div>
-          <div class="a col" style="--d:8"><div class="n">2-3 МЕСЯЦА</div><span>Пилот в 112 / объекте</span><small>Подключение поверх раций, 112 и городских камер</small></div>
-          <div class="a col" style="--d:9"><div class="n">ДАЛЬШЕ</div><span>Города -&gt; Спецконтур</span><small>Астана и Алматы -&gt; закрытый режим для обороны и ЧС</small></div>
+        <div class="a badges" style="--d:8">
+          <span class="r">20 регионов РК (ДЧС / 112)</span>
+          <span>3 мегаполиса</span>
+          <span>Ситуационные центры акиматов</span>
+          <span>ТЭЦ · Аэропорты · EXPO</span>
+          <span>Экспорт в ЦА</span>
         </div>
       </div></div>
     </section>
 
-    <!-- 11 · Команда: КБТУ + Klim Systems -->
-    <section class="slide" data-shade="L" data-notes="4:05-4:20 | Команда 3 курса КБТУ и инженерная студия Klim Systems: продакшн-бэкенды, AI-системы, призеры OneIdea 2026. Собрали рабочий MVP своими руками.">
+    <!-- 11 · ДОРОЖНАЯ КАРТА И ПРИЗ 500 000 ТЕНГЕ -->
+    <section class="slide center" data-shade="F" data-notes="4:15–4:30 | Чёткий план: сейчас готовый GPU MVP. За 90 дней собираем промышленный 4-канальный RoIP-шлюз, размечаем 50 часов реального эфира для LoRA и заходим в 30-дневный теневой пилот. Приз 500 000 тенге целиком идёт на этот пилот.">
       <div class="box"><div class="inner">
-        <div class="a kick" style="--d:0">КОМАНДА · КБТУ</div>
-        <h1 class="a" style="--d:1;font-size:clamp(28px,3.2vw,58px)">Мы уже <span class="red">собрали</span> это.<br>MVP уже работает.</h1>
+        <div class="a kick" style="--d:0">ДОРОЖНАЯ КАРТА · 2026–2027</div>
+        <h1 class="a" style="--d:1">От рабочего MVP —<br><span class="red">к пилоту за 90 дней.</span></h1>
+        <div class="cols">
+          <div class="a col now" style="--d:2">
+            <div>
+              <div class="n">СЕЙЧАС · ГОТОВО</div>
+              <span>Работающий GPU MVP</span>
+              <small>Whisper + mDeBERTa, 3D EXPO C2, аудит SHA-256, тесты 7/7, WER -89%.</small>
+            </div>
+          </div>
+          <div class="a col" style="--d:4">
+            <div>
+              <div class="n">1–3 МЕСЯЦА</div>
+              <span>RoIP-шлюз и Теневой пилот</span>
+              <small>4-канальный шлюз к рациям, 30-дневный пилот в ДЧС/объекте, LoRA на 50 ч эфира.</small>
+            </div>
+          </div>
+          <div class="a col" style="--d:6">
+            <div>
+              <div class="n">4–12 МЕСЯЦЕВ</div>
+              <span>Реестр ПО и Города</span>
+              <small>Astana Hub, испытания ИБ РК, первые контракты с объектами и городским узлом 112.</small>
+            </div>
+          </div>
+        </div>
+        <div class="a prizebar" style="--d:8">
+          <div class="ph">КУДА ПОЙДЁТ ПРИЗОВОЙ ФОНД 500 000 ₸</div>
+          <div class="pitem"><strong>220 000 ₸</strong><small>4-кан. аппаратный RoIP-шлюз Motorola/Hytera</small></div>
+          <div class="pitem"><strong>180 000 ₸</strong><small>50 часов казахско-русского эфира (LoRA)</small></div>
+          <div class="pitem"><strong>100 000 ₸</strong><small>Полевой 30-дневный теневой пилот</small></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 12 · ПОЧЕМУ ИМЕННО МЫ И ФИНАЛ -->
+    <section class="slide" data-shade="L" data-notes="4:30–4:48 | Почему именно мы? Мы не рисовали макеты в Figma — мы написали рабочее GPU-ядро. Я, Ералы Абуталифулы, автор 100% кода QYRAN и сооснователь Klim Systems; Нұржан Әбдік закрывает продукт, GovTech-пилоты и Закон 230-VIII. QYRAN. Ты говоришь — город видит. Проверьте нас прямо сейчас!">
+      <div class="box"><div class="inner">
+        <div class="a kick" style="--d:0">ПОЧЕМУ ИМЕННО МЫ</div>
+        <h1 class="a" style="--d:1;font-size:clamp(28px,2.85vw,52px)">Мы не рисовали Figma.<br><span class="red">Мы написали ядро.</span></h1>
         <div class="team-stack">
-          <div class="a tcard" style="--d:3">
+          <div class="a tcard lead" style="--d:3">
             <img class="photo" src="assets/team_yeraly.jpg" alt="Ералы Абуталифулы">
-            <div><div class="tname">Ералы Абуталифулы</div><div class="trole">ML-инженер · Backend · Lead</div><div class="tbio">КБТУ · Co-Founder Klim Systems · ASR/NLP, FastAPI, призер OneIdea 2026</div></div>
+            <div>
+              <div class="tname">Ералы Абуталифулы</div>
+              <div class="trole">FOUNDER · AI/ML &amp; ARCHITECT</div>
+              <div class="tbio">Написал 100% кода QYRAN · Co-Founder студии <b>Klim Systems</b> · призёр <b>OneIdea 2026</b></div>
+              <div class="tpills"><span>Whisper GPU</span><span>mDeBERTa</span><span>FastAPI</span><span>3D GIS</span><span>SHA-256</span></div>
+            </div>
           </div>
           <div class="a tcard" style="--d:4">
-            <img class="photo" src="assets/team_adelia.jpg" alt="Аделия Аджибаева">
-            <div><div class="tname">Аделия Аджибаева</div><div class="trole">ML-инженер · Backend · 3D Viz</div><div class="tbio">ML-модели, серверная архитектура и 3D-визуализация обстановки</div></div>
-          </div>
-          <div class="a tcard" style="--d:5">
             <img class="photo" src="assets/team_nurzhan.jpg" alt="Нұржан Әбдік">
-            <div><div class="tname">Нұржан Әбдік</div><div class="trole">Software Engineer · Product &amp; QA</div><div class="tbio">Интерфейс оператора, тестирование сценариев ЧС и пилотное внедрение</div></div>
+            <div>
+              <div class="tname">Нұржан Әбдік</div>
+              <div class="trole">CO-FOUNDER · GOVTECH OPS &amp; PRODUCT</div>
+              <div class="tbio">Продукт, запуск 30-дневных пилотов в 112/объектах, комплаенс Закона РК № 230-VIII и QA</div>
+              <div class="tpills"><span>GovTech Pilots</span><span>Закон № 230-VIII</span><span>Product &amp; QA</span></div>
+            </div>
           </div>
         </div>
-        <div class="a studio-row" style="--d:6">
+        <div class="a final-bar" style="--d:6">
           <div>
-            <div class="st-title">Klim Systems</div>
-            <div class="st-sub">Наша инженерная студия · продакшн-бэкенды и AI-системы</div>
+            <div class="fquote" style="font-size:clamp(17px,1.32vw,22px)">QYRAN. Ты говоришь — <span class="red">город видит.</span></div>
+            <div class="fsub">Проверьте вживую на вашем голосе прямо сейчас · github.com/overloooooord/qyran</div>
           </div>
           <div class="qrs">
-            <figure><img src="assets/qr_klim.png" alt="QR Klim Systems"><figcaption>Klim Systems</figcaption></figure>
             <figure><img src="assets/qr_github.png" alt="QR GitHub"><figcaption>GitHub MVP</figcaption></figure>
+            <figure><img src="assets/qr_klim.png" alt="QR Klim Systems"><figcaption>Klim Systems</figcaption></figure>
           </div>
         </div>
-      </div></div>
-    </section>
-
-    <!-- 12 · Финал: Дженсен Хуанг + Суверенный ИИ -->
-    <section class="slide center bottom" data-shade="C" data-notes="4:20-4:35 | В октябре здесь, в Астане, Дженсен Хуанг сказал, что данные страны должны принадлежать самой стране. QYRAN - суверенный ИИ для безопасности Казахстана. Готовы к Live Demo прямо сейчас!">
-      <div class="box"><div class="inner">
-        <div class="a quote-pill" style="--d:1">
-          <p>«Данные страны - это ее естественный ресурс. Они должны принадлежать ей.»</p>
-          <small>Дженсен Хуанг, CEO NVIDIA · Астана, октябрь 2026</small>
-        </div>
-        <div class="a final" style="--d:4">QYRAN. Слышит хаос.<br><span class="red">Видит город.</span></div>
-        <div class="a contact" style="--d:6">github.com/overloooooord/qyran · Klim Systems · Live Demo прямо сейчас</div>
       </div></div>
     </section>
 
   </div>
 
-  <!-- Live Panel (Slide 5) -->
-  <aside id="demo">
-    <div class="dhead"><span class="live"><i></i>LIVE GPU</span><span id="micState">M - микрофон</span></div>
-    <div class="gpustrip">
-      <div><small>WER Снижение</small><b class="r">-89%</b></div>
-      <div><small>RTX 4050</small><b>2.1 ГБ</b></div>
-      <div><small>Облако</small><b>0</b></div>
-    </div>
-    <div class="drow"><button id="micBtn" class="mic" title="Микрофон (M)">🎙</button><div class="heardbox"><small>Услышано (KK / RU)</small><div id="heard">ЭКСПО павильон С2, 2 этаж, сильный дым</div></div></div>
-    <div id="parsed" class="parsed"><small>Распознано · Whisper + mDeBERTa</small>Пожар · МВЦ EXPO Павильон C2 · 2 этаж</div>
-    <div class="drow"><input id="cmd" type="text" placeholder="Команда текстом + Enter"><select id="lang" title="Язык"><option value="ru-RU">RU</option><option value="kk-KZ">KK</option></select></div>
-    <div id="chips" class="chips"></div>
-    <div id="feed" class="feed"></div>
-    <div class="dfoot"><button id="demoBtn" class="b">Авто-демо (D)</button><button id="resetBtn" class="b">Сброс (R)</button><label><input id="tts" type="checkbox"> голос</label></div>
-  </aside>
-
-  <!-- Ops Panel (Slides 6 & 7) -->
+  <!-- Ops HUD for Slide 6 (EXPO C2 3D Building) -->
   <aside id="ops">
-    <div class="dhead"><span class="live"><i></i><span id="opsTitle">LIVE</span></span><span id="opsSub"></span></div>
+    <div class="dhead"><span class="live"><i></i><span id="opsTitle">EXPO C2 · LIVE</span></span><span id="opsSub">5 этажей · 3D</span></div>
     <div id="opsKpi" class="okpi"></div>
-    <div class="osec">Действия · клавиши 1-6</div>
+    <div class="osec">Действия диспетчера · клавиши 1–6</div>
     <div id="opsBtns" class="obtns"></div>
-    <div class="osec">Доклады · по приоритету</div>
+    <div class="osec">Доклады из эфира · по приоритету</div>
     <div id="opsList" class="feed"></div>
     <div id="opsLog" class="olog"></div>
   </aside>
@@ -486,13 +536,10 @@ button.b:hover{border-color:#71717a}
     <b>&lt;-</b>назад<br>
     <b>F</b>полный экран<br>
     <b>N</b>заметки спикера<br>
-    <b>M</b>микрофон (слайд LIVE)<br>
-    <b>D</b>авто-демо (слайд LIVE)<br>
-    <b>1-6</b>действия на сценариях<br>
+    <b>1–6</b>действия на 3D-здании (Слайд 6)<br>
     <b>S</b>звук вкл/выкл<br>
     <b>Home</b>в начало
   </div></div>
-  <div id="wipe"><i></i></div>
 </div>
 
 <script>
@@ -502,106 +549,48 @@ button.b:hover{border-color:#71717a}
 var STYLE_URL = 'https://tiles.openfreemap.org/styles/dark';
 var STYLE_FALLBACK = 'https://tiles.openfreemap.org/styles/liberty';
 
-// ================== ГЕОГРАФИЯ: АСТАНА EXPO ==================
-// Реальный силуэт павильона EXPO C2 (южнее сферы Нур-Алем, Астана)
+// География: Астана МВЦ EXPO Павильон C2
 var BLD = [
   [71.4148, 51.0879], [71.4162, 51.0873], [71.4184, 51.0871], [71.4202, 51.0876],
   [71.4205, 51.0884], [71.4185, 51.0880], [71.4164, 51.0881], [71.4151, 51.0887],
   [71.4148, 51.0879]
 ];
 var BLD_C = [71.4176, 51.0879];
-var B = {n:51.148, s:51.066, w:71.375, e:71.485};
-var G = 4, DX = (B.e-B.w)/G, DY = (B.n-B.s)/G;
-var CENTER = [71.4180, 51.0902];
-
-var LANDMARKS = [
-  {name:'МВЦ EXPO · Павильон C2', c:BLD_C, keys:['экспо','expo','павильон','с2','с 2','нур алем','нұр әлем']},
-  {name:'ТРЦ MEGA Silk Way', c:[71.4075,51.0888], keys:['мега','mega','силк']},
-  {name:'Подстанция Левобережье', c:[71.4010,51.0940], keys:['подстанц','левобереж','тэц','энерго']},
-  {name:'Пр. Мәңгілік Ел', c:[71.4255,51.0955], keys:['мангилик','мәңгілік']},
-  {name:'Назарбаев Университет', c:[71.3980,51.0906], keys:['назарбаев','университет']},
-  {name:'Монумент Байтерек', c:[71.4305,51.1283], keys:['байтерек','бәйтерек']},
-  {name:'ТРЦ Хан Шатыр', c:[71.4038,51.1325], keys:['хан шатыр','ханшатыр']},
-  {name:'Астана Арена', c:[71.4024,51.1082], keys:['арена','стадион']},
-  {name:'Акорда', c:[71.4462,51.1257], keys:['акорда','ақорда']}
-];
-var TYPES = [
-  {id:'explosion', l:'Взрыв', speed:0, k:['взрыв','детонац','жарылыс']},
-  {id:'shooting', l:'Стрельба', speed:0, k:['стрельб','выстрел','атыс']},
-  {id:'uav', l:'БПЛА', speed:45, k:['дрон','бпла','беспилот','коптер','ұшқышсыз']},
-  {id:'fire', l:'Пожар', speed:0, k:['пожар','возгоран','горит','огонь','дым','өрт','түтін']},
-  {id:'crash', l:'ДТП / 103', speed:0, k:['дтп','авари','скор','пострадав','жедел','зардап']},
-  {id:'vehicle', l:'Техника', speed:18, k:['колонн','техник','машин','көлік']},
-  {id:'person', l:'Угроза', speed:6, k:['подозрит','диверс','вооруж','человек','люд','адам']}
-];
-var OTHER = {id:'other', l:'Инцидент', speed:0, k:[]};
-var TYPEMAP = {other:OTHER}; TYPES.forEach(function(t){ TYPEMAP[t.id] = t; });
-var DIRS = [
-  {l:'север', b:0, k:['север','солтүстік']}, {l:'юг', b:180, k:['юг','оңтүстік']},
-  {l:'восток', b:90, k:['восток','шығыс']}, {l:'запад', b:270, k:['запад','батыс']}
-];
-var CLOSE_K = ['отбой','уничтож','закрыт','потушен','жойылды'];
 
 var THREATS = [
-  {t:'fire', c:[71.4220,51.0902], l:'Пожар · МВЦ EXPO'},
-  {t:'uav', c:[71.4720,51.1480], l:'БПЛА · ТЭЦ-2 Астана', h:225, sp:40},
-  {t:'crash', c:[71.4480,51.1160], l:'ДТП · Мәңгілік Ел (103)'},
-  {t:'other', c:[71.4160,51.1380], l:'Задымление · Хан Шатыр'},
-  {t:'person', c:[71.4540,51.1320], l:'Скопление · Акорда'},
-  {t:'crash', c:[71.4580,51.0760], l:'Скорая 103 · задержка'},
-  {t:'uav', c:[71.4660,51.0380], l:'Дрон · зона аэропорта', h:340, sp:38}
+  {t:'uav', c:[71.4740,51.1620], l:'БПЛА · ТЭЦ-2 Астана'},
+  {t:'other', c:[71.4040,51.1420], l:'Задымление · Хан Шатыр'},
+  {t:'person', c:[71.4720,51.1220], l:'Скопление · Акорда'},
+  {t:'fire', c:[71.4180,51.0880], l:'Пожар · МВЦ EXPO'},
+  {t:'crash', c:[71.4660,51.0700], l:'Скорая 103 · задержка'},
+  {t:'uav', c:[71.4540,51.0380], l:'Дрон · зона аэропорта'}
 ];
 
 function $(id){ return document.getElementById(id); }
 function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
-function norm(s){ return String(s).toLowerCase().replace(/ё/g,'е').replace(/[-]/g,' ').replace(/[.,!?;:«»"()]/g,' ').replace(/\s+/g,' ').trim(); }
-function squareCenter(n){ var r = Math.floor((n-1)/G), c = (n-1)%G; return [B.w+(c+0.5)*DX, B.n-(r+0.5)*DY]; }
-function squareOf(p){ var c = Math.floor((p[0]-B.w)/DX), r = Math.floor((B.n-p[1])/DY); if(c<0||c>=G||r<0||r>=G) return null; return r*G+c+1; }
-function jitter(p, rx, ry){ return [p[0]+(Math.random()-0.5)*2*rx, p[1]+(Math.random()-0.5)*2*ry]; }
-function distM(a,b){ var k = Math.cos(a[1]*Math.PI/180); var dx = (b[0]-a[0])*111320*k, dy = (b[1]-a[1])*110540; return Math.sqrt(dx*dx+dy*dy); }
 function dest(p, brg, m){ var r = brg*Math.PI/180; return [p[0]+m*Math.sin(r)/(111320*Math.cos(p[1]*Math.PI/180)), p[1]+m*Math.cos(r)/110540]; }
-function bearing(a,b){ var dx = (b[0]-a[0])*Math.cos(a[1]*Math.PI/180), dy = b[1]-a[1]; return (Math.atan2(dx,dy)*180/Math.PI+360)%360; }
 function sqPoly(p, m){ var a = m/110540, b = m/(111320*Math.cos(p[1]*Math.PI/180)); return [[[p[0]-b,p[1]-a],[p[0]+b,p[1]-a],[p[0]+b,p[1]+a],[p[0]-b,p[1]+a],[p[0]-b,p[1]-a]]]; }
 function fmtTime(d){ return d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
 function ease(k){ return 1-Math.pow(1-k,3); }
+function jitter(p, rx, ry){ return [p[0]+(Math.random()-0.5)*2*rx, p[1]+(Math.random()-0.5)*2*ry]; }
+
+var timers = [];
+var INSTANT = new URLSearchParams(window.location.search).get('instant') === '1';
+if(INSTANT) document.body.classList.add('instant');
+function later(fn, ms){ if(INSTANT){ fn(); return; } timers.push(setTimeout(fn, ms)); }
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function tween(ms, fn, done){
   if(INSTANT){ fn(1); if(done) done(); return; }
   var t0 = performance.now();
   function f(now){ var k = Math.min(1,(now-t0)/ms); fn(ease(k)); if(k<1) requestAnimationFrame(f); else if(done) done(); }
   requestAnimationFrame(f);
 }
-var timers = [], INSTANT = false;
-function later(fn, ms){ if(INSTANT){ fn(); return; } timers.push(setTimeout(fn, ms)); }
-function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 
-// Звук
-var SOUND = true, actx = null;
-function ac(){ if(INSTANT) return null; if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(actx.state === 'suspended'){ try{ actx.resume(); }catch(e){} } return actx; }
-function tone(freqs, step, dur, type, gain){
-  if(!SOUND || INSTANT) return; var a = ac(); if(!a) return; var t = a.currentTime;
-  freqs.forEach(function(f,i){ var o = a.createOscillator(), g = a.createGain(); o.type = type||'square'; o.frequency.value = f; var st = t+i*step;
-    g.gain.setValueAtTime(0.0001,st); g.gain.exponentialRampToValueAtTime(gain||0.09,st+0.02); g.gain.exponentialRampToValueAtTime(0.0001,st+dur);
-    o.connect(g); g.connect(a.destination); o.start(st); o.stop(st+dur+0.03); });
-}
-function sAlarm(){ tone([880,620,880,620],0.16,0.14,'square',0.07); }
-function sOk(){ tone([660,880],0.13,0.11,'sine',0.1); }
-function sTick(){ tone([1250],0,0.05,'sine',0.05); }
-function sBoom(){ if(!SOUND || INSTANT) return; var a = ac(); if(!a) return; var t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type='sine'; o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(40,t+0.7); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+0.8); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+0.85); }
-function sWhoosh(){
-  if(!SOUND || INSTANT) return; var a = ac(); if(!a) return;
-  var len = 0.45, buf = a.createBuffer(1, Math.floor(a.sampleRate*len), a.sampleRate), d = buf.getChannelData(0);
-  for(var i=0;i<d.length;i++){ var k = i/d.length; d[i] = (Math.random()*2-1)*Math.sin(Math.PI*k); }
-  var src = a.createBufferSource(); src.buffer = buf; var f = a.createBiquadFilter(); f.type='bandpass'; f.Q.value = 0.9;
-  var t = a.currentTime; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(2400,t+len);
-  var g = a.createGain(); g.gain.value = 0.06; src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
-}
-
-// ================== КАРТА ==================
+// Карта MapLibre 3D
 var map = null, mapReady = false, orbit = null, camTok = 0, pendingCam = null;
-var bldUp = false, ringOn = false, PILLAR_M = 60, gridMarkers = [];
+var bldUp = false, ringOn = false, PILLAR_M = 60;
 var EMPTY = {type:'FeatureCollection', features:[]};
 
-function showMapErr(msg){ var e = $('mapErr'); e.textContent = msg; e.style.display = 'block'; }
 function initMap(){
   if(!window.maplibregl){ document.body.classList.add('nomap'); return; }
   fetch(STYLE_URL, {method:'GET'}).then(function(r){ return r.ok ? STYLE_URL : STYLE_FALLBACK; })
@@ -609,240 +598,95 @@ function initMap(){
 }
 function createMap(style){
   try{
-    map = new maplibregl.Map({container:'map', style:style, center:[71.4180,51.1020], zoom:11.2, pitch:20, bearing:0, maxPitch:78, preserveDrawingBuffer:true, attributionControl:{compact:true}});
+    map = new maplibregl.Map({container:'map', style:style, center:[71.4180,51.1020], zoom:11.3, pitch:24, bearing:0, maxPitch:78, preserveDrawingBuffer:true, attributionControl:{compact:true}});
     map.on('load', onLoad);
     map.on('error', function(){});
-  }catch(e){ document.body.classList.add('nomap'); showMapErr('Ошибка карты: '+e.message); }
+  }catch(e){ document.body.classList.add('nomap'); }
 }
 function onLoad(){
-  try{ if(map.setSky) map.setSky({'sky-color':'#0a0f1c','horizon-color':'#1b2333','fog-color':'#0a0f1c','sky-horizon-blend':0.7,'horizon-fog-blend':0.6,'fog-ground-blend':0.3}); }catch(e){}
-  add3D(); addLayers(); addLayers2();
+  try{ if(map.setSky) map.setSky({'sky-color':'#06080c','horizon-color':'#182030','fog-color':'#06080c','sky-horizon-blend':0.7,'horizon-fog-blend':0.6,'fog-ground-blend':0.3}); }catch(e){}
+  add3D(); addLayers();
   mapReady = true;
-  $('mapErr').style.display = 'none';
   incidents.forEach(function(i){ if(!i.marker) addMarker(i); });
   if(bldUp) setBuilding(1);
   if(pendingCam){ var p = pendingCam; pendingCam = null; fly(p.opts, p.orbit); }
-  dirty = true;
+  updateGeo();
+  if(SL[cur] && SL[cur].id === 'building'){ dimCity(true); updateB3D(); }
 }
 function add3D(){
   try{
     var st = map.getStyle();
-    var has = st.layers.some(function(l){ return l.type === 'fill-extrusion'; });
-    if(!has && map.getSource('openmaptiles')){
+    if(!st.layers.some(function(l){ return l.type === 'fill-extrusion'; }) && map.getSource('openmaptiles')){
       var sym = st.layers.filter(function(l){ return l.type === 'symbol'; })[0];
       map.addLayer({id:'q-b3d', type:'fill-extrusion', source:'openmaptiles', 'source-layer':'building', minzoom:12.5,
-        paint:{'fill-extrusion-color':'#2a3344','fill-extrusion-height':['coalesce',['get','render_height'],14],
+        paint:{'fill-extrusion-color':'#252e3f','fill-extrusion-height':['coalesce',['get','render_height'],14],
                'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.92}}, sym ? sym.id : undefined);
     }
   }catch(e){}
 }
-function gridGeo(){
-  var f = [];
-  for(var r=0;r<G;r++) for(var c=0;c<G;c++){ var x0 = B.w+c*DX, x1 = x0+DX, y0 = B.n-r*DY, y1 = y0-DY;
-    f.push({type:'Feature', properties:{n:r*G+c+1}, geometry:{type:'Polygon', coordinates:[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]}}); }
-  return {type:'FeatureCollection', features:f};
-}
 function addLayers(){
-  map.addSource('grid', {type:'geojson', data:gridGeo()});
-  map.addLayer({id:'grid-hl', type:'fill', source:'grid', filter:['==',['get','n'],-1], layout:{visibility:'none'}, paint:{'fill-color':'#ff3b30','fill-opacity':0.14}});
-  map.addLayer({id:'grid-line', type:'line', source:'grid', layout:{visibility:'none'}, paint:{'line-color':'#e5e7eb','line-width':1,'line-opacity':0.35,'line-dasharray':[2,2]}});
-  for(var n=1;n<=G*G;n++){ var r = Math.floor((n-1)/G), c = (n-1)%G; var d = el('div','sq', 'кв. '+n); d.style.display = 'none';
-    gridMarkers.push(d); new maplibregl.Marker({element:d, anchor:'top-left'}).setLngLat([B.w+c*DX+DX*0.04, B.n-r*DY-DY*0.05]).addTo(map); }
-
   map.addSource('bld', {type:'geojson', data:{type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[BLD]}}});
   map.addLayer({id:'bld-glow', type:'line', source:'bld', paint:{'line-color':'#ff3b30','line-width':10,'line-blur':8,'line-opacity':0}});
   map.addLayer({id:'bld-x', type:'fill-extrusion', source:'bld', paint:{'fill-extrusion-color':'#ff3b30','fill-extrusion-height':0,'fill-extrusion-base':0,'fill-extrusion-opacity':0.92}});
   map.addSource('beacon', {type:'geojson', data:{type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:sqPoly(BLD_C, 5)}}});
-  map.addLayer({id:'beacon', type:'fill-extrusion', source:'beacon', paint:{'fill-extrusion-color':'#ff6b5e','fill-extrusion-height':0,'fill-extrusion-base':0,'fill-extrusion-opacity':0.42}});
+  map.addLayer({id:'beacon', type:'fill-extrusion', source:'beacon', paint:{'fill-extrusion-color':'#ff6b5e','fill-extrusion-height':0,'fill-extrusion-base':0,'fill-extrusion-opacity':0.40}});
   map.addSource('ring', {type:'geojson', data:{type:'Feature', properties:{}, geometry:{type:'Point', coordinates:BLD_C}}});
-  map.addLayer({id:'ring', type:'circle', source:'ring', paint:{'circle-radius':10,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#ff3b30','circle-stroke-width':2.5,'circle-stroke-opacity':0,'circle-pitch-alignment':'map'}});
-
-  map.addSource('tracks', {type:'geojson', data:EMPTY});
-  map.addSource('forecast', {type:'geojson', data:EMPTY});
-  map.addSource('pillars', {type:'geojson', data:EMPTY});
-  map.addLayer({id:'tracks', type:'line', source:'tracks', layout:{'line-cap':'round','line-join':'round'}, paint:{'line-color':'#ff3b30','line-width':3.5,'line-opacity':0.9}});
-  map.addLayer({id:'forecast', type:'line', source:'forecast', paint:{'line-color':'#ff3b30','line-width':2,'line-dasharray':[1.5,1.5],'line-opacity':0.75}});
-  map.addLayer({id:'pillars', type:'fill-extrusion', source:'pillars', paint:{'fill-extrusion-color':['case',['==',['get','act'],1],'#ff3b30','#6b7280'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':0.55}});
-}
-function addLayers2(){
-  ['b3d','zone','routes','front'].forEach(function(s){ map.addSource(s, {type:'geojson', data:EMPTY}); });
+  map.addLayer({id:'ring', type:'circle', source:'ring', paint:{'circle-radius':14,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#ff3b30','circle-stroke-width':2.5,'circle-stroke-opacity':0,'circle-pitch-alignment':'map'}});
+  ['pillars','b3d','zone','routes'].forEach(function(s){ map.addSource(s, {type:'geojson', data:EMPTY}); });
+  map.addLayer({id:'pillars', type:'fill-extrusion', source:'pillars', paint:{'fill-extrusion-color':'#ff3b30','fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':0.55}});
   map.addLayer({id:'zone-fill', type:'fill', source:'zone', paint:{'fill-color':'#ff3b30','fill-opacity':0.08}});
   map.addLayer({id:'zone-line', type:'line', source:'zone', paint:{'line-color':'#ff3b30','line-width':2.5,'line-dasharray':[2,1.5]}});
-  map.addLayer({id:'front', type:'line', source:'front', paint:{'line-color':'#ffb020','line-width':3,'line-dasharray':[3,2],'line-opacity':0.9}});
-  map.addLayer({id:'routes', type:'line', source:'routes', layout:{'line-cap':'round'}, paint:{'line-color':['get','color'],'line-width':3.5,'line-dasharray':[1,1.2]}});
-  map.addLayer({id:'b3d', type:'fill-extrusion', source:'b3d', paint:{'fill-extrusion-color':['get','color'],'fill-extrusion-height':['get','top'],'fill-extrusion-base':['get','base'],'fill-extrusion-opacity':0.92}});
+  map.addLayer({id:'routes', type:'line', source:'routes', layout:{'line-cap':'round'}, paint:{'line-color':['get','color'],'line-width':4,'line-dasharray':[1,1.2]}});
+  map.addLayer({id:'b3d', type:'fill-extrusion', source:'b3d', paint:{'fill-extrusion-color':['get','color'],'fill-extrusion-height':['get','top'],'fill-extrusion-base':['get','base'],'fill-extrusion-opacity':0.94}});
 }
 function setBuilding(k){
   if(!mapReady) return;
-  map.setPaintProperty('bld-x','fill-extrusion-height', 34*k);
+  map.setPaintProperty('bld-x','fill-extrusion-height', 36*k);
   map.setPaintProperty('bld-glow','line-opacity', 0.9*k);
   map.setPaintProperty('beacon','fill-extrusion-height', 620*k);
 }
 function raiseBuilding(){
-  if(mapReady) map.getSource('ring').setData({type:'Feature', properties:{}, geometry:{type:'Point', coordinates:BLD_C}});
-  if(bldUp){ setBuilding(1); ringOn = true; return; }
-  bldUp = true; ringOn = true; sBoom();
-  if(mapReady) tween(1400, setBuilding);
-}
-function showGrid(on){
-  if(!mapReady) return;
-  map.setLayoutProperty('grid-line','visibility', on ? 'visible' : 'none');
-  map.setLayoutProperty('grid-hl','visibility', on ? 'visible' : 'none');
-  gridMarkers.forEach(function(d){ d.style.display = on ? 'block' : 'none'; });
+  bldUp = true; ringOn = true;
+  if(mapReady) tween(1200, setBuilding);
 }
 function fly(opts, orbitSpeed){
   if(!mapReady){ pendingCam = {opts:opts, orbit:orbitSpeed}; return; }
   orbit = null; var tok = ++camTok;
-  if(INSTANT){
-    map.jumpTo({center:opts.center, zoom:opts.zoom, pitch:opts.pitch||0, bearing:opts.bearing||0});
-    return;
-  }
-  var d = opts.duration || 2600;
+  if(INSTANT){ map.jumpTo({center:opts.center, zoom:opts.zoom, pitch:opts.pitch||0, bearing:opts.bearing||0}); return; }
+  var d = opts.duration || 2400;
   var o = {essential:true}; for(var k in opts) o[k] = opts[k];
   map.flyTo(o);
-  if(orbitSpeed) setTimeout(function(){ if(tok === camTok) orbit = {speed:orbitSpeed}; }, d+200);
+  if(orbitSpeed) setTimeout(function(){ if(tok === camTok) orbit = {speed:orbitSpeed}; }, d+150);
 }
 
-// ================== ИНЦИДЕНТЫ ==================
-var incidents = [], seq = 0, dirty = false;
-function tagText(i){ var t = i.label || ('#'+i.id+' '+i.type.l); return t + (i.active ? '' : ' · закрыт'); }
+// Инциденты на карте
+var incidents = [];
 function spawn(o){
-  var type = TYPEMAP[o.typeId] || OTHER, c = o.c.slice(), now = performance.now();
-  var sp = o.speed != null ? o.speed : type.speed;
-  var i = {id:++seq, t:new Date(), type:type, loc:{name:o.name||'', c:c}, square:('square' in o) ? o.square : squareOf(c),
-    heading:(o.heading == null ? null : o.heading), dirLabel:o.dirLabel||null, target:o.target||null, alt:o.alt||null,
-    raw:o.raw||'', source:o.source||'сценарий', active:true, pos:c.slice(), track:[c.slice()], speed:sp,
-    moving:(o.heading != null && sp > 0), born:now, lastTrack:now, label:o.label||null, own:!!o.own};
-  incidents.push(i); addMarker(i); dirty = true;
-  if(INSTANT) updateGeo();
-  return i;
+  var i = {c:o.c.slice(), label:o.label, h:o.h||75};
+  incidents.push(i); addMarker(i); updateGeo(); return i;
 }
 function addMarker(i){
   if(!mapReady) return;
-  var e = el('div','inc'+(i.own ? ' own' : '')); e.appendChild(el('span','pulse')); e.appendChild(el('span','core'));
-  var t = el('span','tag', tagText(i)); e.appendChild(t);
-  e.addEventListener('click', function(ev){ ev.stopPropagation(); focusInc(i); });
-  i.el = e; i.tagEl = t;
-  i.marker = new maplibregl.Marker({element:e, anchor:'center'}).setLngLat(i.pos).addTo(map);
+  var e = el('div','inc'); e.appendChild(el('span','pulse')); e.appendChild(el('span','core'));
+  e.appendChild(el('span','tag', i.label));
+  i.marker = new maplibregl.Marker({element:e, anchor:'center'}).setLngLat(i.c).addTo(map);
 }
 function clearIncidents(){
   incidents.forEach(function(i){ if(i.marker) i.marker.remove(); });
-  incidents = []; seq = 0; dirty = true;
-  if(mapReady){ map.setFilter('grid-hl', ['==',['get','n'],-1]); updateGeo(); }
-  renderFeed();
+  incidents = []; updateGeo();
 }
 function updateGeo(){
-  if(!mapReady) return;
-  var tr = [], fc = [], pl = [];
-  incidents.forEach(function(i){
-    if(i.track.length > 0 && distM(i.track[0], i.pos) > 5) tr.push({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:i.track.concat([i.pos])}});
-    if(i.active && i.heading != null){ var end = i.target ? i.target.c : dest(i.pos, i.heading, 2000); fc.push({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:[i.pos, end]}}); }
-    if(i.own) return;
-    var h = i.type.id === 'uav' ? (i.alt || 150) : 70;
-    pl.push({type:'Feature', properties:{h:h, act:i.active ? 1 : 0}, geometry:{type:'Polygon', coordinates:sqPoly(i.pos, PILLAR_M/2)}});
-  });
-  map.getSource('tracks').setData({type:'FeatureCollection', features:tr});
-  map.getSource('forecast').setData({type:'FeatureCollection', features:fc});
+  if(!mapReady || !map.getSource('pillars')) return;
+  var pl = incidents.map(function(i){ return {type:'Feature', properties:{h:i.h}, geometry:{type:'Polygon', coordinates:sqPoly(i.c, PILLAR_M/2)}}; });
   map.getSource('pillars').setData({type:'FeatureCollection', features:pl});
 }
-function focusInc(i){
-  if(!mapReady) return;
-  orbit = null; camTok++;
-  var o = {center:i.pos, zoom:13.8, pitch:58, bearing:-18};
-  if(INSTANT) map.jumpTo(o); else map.flyTo(Object.assign({speed:1.3, essential:true}, o));
-  if(i.square) map.setFilter('grid-hl', ['==',['get','n'], i.square]);
-}
 
-// ================== РАЗБОР КОМАНД ==================
-function findLandmark(s){
-  var best = null;
-  LANDMARKS.forEach(function(lm){ lm.keys.forEach(function(k){ var i = s.indexOf(k);
-    if(i>=0 && (!best || k.length>best.k.length)) best = {lm:lm, k:k, i:i}; }); });
-  return best;
-}
-function parse(raw){
-  var s = norm(raw), p = ' '+s+' ', r = {raw:raw};
-  r.close = CLOSE_K.some(function(k){ return p.indexOf(k) >= 0; });
-  var lm = findLandmark(p);
-  var sqM = p.match(/(?:квадрат|шаршы)\s*(\d{1,2})/);
-  var sq = sqM ? parseInt(sqM[1], 10) : null;
-  if(lm) r.loc = {name:lm.lm.name, c:lm.lm.c.slice()};
-  else if(sq && sq>=1 && sq<=16) r.loc = {name:'Квадрат '+sq, c:squareCenter(sq), square:sq};
-  else r.loc = {name:'МВЦ EXPO', c:CENTER.slice()};
-  r.type = OTHER;
-  for(var i=0;i<TYPES.length;i++){ if(TYPES[i].k.some(function(k){ return p.indexOf(k) >= 0; })){ r.type = TYPES[i]; break; } }
-  r.heading = null;
-  for(var j=0;j<DIRS.length;j++){ if(DIRS[j].k.some(function(k){ return p.indexOf(k) >= 0; })){ r.heading = DIRS[j].b; r.dirLabel = DIRS[j].l; break; } }
-  return r;
-}
-
-var toastTimer = null;
-function toast(text, ok){ var t = $('toast'); t.textContent = text; t.className = 'toast show'+(ok ? ' ok' : ''); clearTimeout(toastTimer); if(!INSTANT) toastTimer = setTimeout(function(){ t.className = 'toast'; }, 3600); }
-function setParsed(text, err){ var e = $('parsed'); e.className = 'parsed'+(err ? ' err' : ''); e.innerHTML = ''; e.appendChild(el('small', null, 'Распознано · Whisper + mDeBERTa')); e.appendChild(document.createTextNode(text)); }
-function renderFeed(){
-  var feed = $('feed'); feed.innerHTML = '';
-  var list = incidents.filter(function(i){ return i.source !== 'сценарий'; });
-  if(!list.length){ feed.appendChild(el('div','empty','Скажите: «ЭКСПО павильон С2, сильный дым»')); return; }
-  list.slice().reverse().forEach(function(i){
-    var c = el('div','fi'+(i.active ? '' : ' closed'));
-    c.appendChild(el('b', null, '#'+i.id+' · '+i.type.l+(i.active ? '' : ' · закрыт')));
-    c.appendChild(el('div','m', i.loc.name+(i.dirLabel ? ' · -> '+i.dirLabel : '')));
-    c.appendChild(el('div','qq', fmtTime(i.t)+' · «'+i.raw+'»'));
-    c.addEventListener('click', function(){ focusInc(i); });
-    feed.appendChild(c);
-  });
-}
-function handleCommand(raw, source){
-  raw = (raw||'').trim(); if(!raw) return;
-  $('heard').textContent = raw;
-  var r = parse(raw);
-  if(r.close && incidents.length){
-    var last = incidents[incidents.length-1]; last.active = false;
-    if(last.el){ last.el.className = 'inc closed'; last.tagEl.textContent = tagText(last); }
-    renderFeed(); dirty = true; sOk(); toast('Инцидент #'+last.id+' закрыт', true); return;
-  }
-  var i = spawn({typeId:r.type.id, c:r.loc.c, name:r.loc.name, square:r.loc.square || squareOf(r.loc.c), heading:r.heading, dirLabel:r.dirLabel, raw:raw, source:source});
-  renderFeed(); focusInc(i);
-  setParsed(r.type.l+' · '+r.loc.name+(r.dirLabel ? ' · курс '+r.dirLabel : ''));
-  if(!INSTANT) sAlarm();
-}
-
-// Микрофон
-var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false;
-function updateMic(text){ $('micBtn').className = 'mic'+(listening ? ' on' : ''); $('micState').textContent = text || (listening ? 'Слушаю...' : 'M - микрофон'); }
-function startRec(){
-  if(!SR){ updateMic('Только в Google Chrome'); return; }
-  try{
-    rec = new SR(); rec.lang = $('lang').value; rec.continuous = true; rec.interimResults = true;
-    rec.onresult = function(e){
-      var interim = '';
-      for(var k=e.resultIndex;k<e.results.length;k++){ var res = e.results[k]; if(res.isFinal) handleCommand(res[0].transcript, 'голос'); else interim += res[0].transcript; }
-      if(interim) $('heard').textContent = interim+'...';
-    };
-    rec.onend = function(){ if(listening){ try{ rec.start(); }catch(err){} } else updateMic(); };
-    rec.start(); listening = true; updateMic();
-  }catch(err){ listening = false; }
-}
-function stopRec(){ listening = false; if(rec){ try{ rec.stop(); }catch(e){} } updateMic(); }
-function toggleMic(){ if(listening) stopRec(); else startRec(); }
-
-var DEMO_CMDS = [
-  'ЭКСПО павильон С2, второй этаж, сильный дым',
-  'MEGA Silk Way, двое пострадавших, нужна скорая 103',
-  'БПЛА у подстанции Левобережье, идет на восток'
-];
-function runDemo(){
-  DEMO_CMDS.forEach(function(cmd, k){ later(function(){ if(SL[cur].id !== 'demo') return; handleCommand(cmd, 'авто-демо'); }, 200+k*3200); });
-}
-
-// ================== 3D ЗДАНИЕ (EXPO C2) И DUAL-USE СЦЕНАРИЙ ==================
-var sceneTick = null, b3dDirty = false, floors = [], actors = [], routes = [], recon = null, extrOrig = null;
-var FLOORS = 5, FGAP = 15, SLAB = 1.4, ASZ = 4.2;
+// 3D Здание EXPO C2 (Слайд 6)
+var floors = [], actors = [], routes = [], extrOrig = null, bItems = [], b3dDirty = false;
+var FLOORS = 5, FGAP = 15, SLAB = 1.5, ASZ = 4.2;
 var BP = [[71.4153,51.0882],[71.4167,51.0877],[71.4184,51.0876],[71.4198,51.0880]];
-var EXIT = [71.4164, 51.0870];
-var ASSEMBLY = dest(EXIT, 195, 160);
-var COL = {hostile:'#ff3b30', hostage:'#ffb020', civ:'#fde68a', safe:'#22c55e', team:'#38bdf8', neutral:'#52525b', amb:'#f8fafc', drone:'#e2e8f0'};
-var SEVL = {3:'КРИТ', 2:'ВЫС', 1:'СРЕД'};
+var EXIT = [71.4164, 51.0870], ASSEMBLY = dest(EXIT, 195, 160);
+var COL = {hostile:'#ff3b30', hostage:'#ffb020', civ:'#fde68a', safe:'#22c55e', team:'#38bdf8', amb:'#f8fafc', drone:'#e2e8f0'};
 
 function along(t, off){
   var segs = BP.length-1, x = Math.max(0, Math.min(0.9999, t))*segs, k = Math.floor(x), f = x-k, a = BP[k], b = BP[k+1];
@@ -850,13 +694,12 @@ function along(t, off){
 }
 function fBase(f){ return (f-1)*FGAP+4; }
 function addActor(kind, p, z, o){ var a = {kind:kind, p:p, z:z, color:COL[kind]}; if(o){ a.size = o.size; a.h = o.h; } actors.push(a); b3dDirty = true; return a; }
-function setKind(a, k){ a.kind = k; a.color = COL[k]; b3dDirty = true; }
 function moveActor(a, toP, toZ, ms, cb){ var p0 = a.p.slice(), z0 = a.z; tween(ms, function(k){ a.p = [p0[0]+(toP[0]-p0[0])*k, p0[1]+(toP[1]-p0[1])*k]; a.z = z0+(toZ-z0)*k; b3dDirty = true; }, cb); }
 function updateB3D(){
-  if(!mapReady) return;
+  if(!mapReady || !map.getSource('b3d')) return;
   var fs = [];
   floors.forEach(function(fl){ fs.push({type:'Feature', properties:{base:fBase(fl.n), top:fBase(fl.n)+SLAB, color:fl.color}, geometry:{type:'Polygon', coordinates:[BLD]}}); });
-  actors.forEach(function(a){ var sz = a.size || ASZ; fs.push({type:'Feature', properties:{base:a.z, top:a.z+(a.h || 3.4), color:a.color}, geometry:{type:'Polygon', coordinates:sqPoly(a.p, sz/2)}}); });
+  actors.forEach(function(a){ var sz = a.size || ASZ; fs.push({type:'Feature', properties:{base:a.z, top:a.z+(a.h || 3.6), color:a.color}, geometry:{type:'Polygon', coordinates:sqPoly(a.p, sz/2)}}); });
   map.getSource('b3d').setData({type:'FeatureCollection', features:fs});
 }
 function dimCity(on){
@@ -871,185 +714,110 @@ function dimCity(on){
 }
 function setZone(c, r){ if(!mapReady) return; var pts = []; for(var i=0;i<=64;i++) pts.push(dest(c, i*360/64, r)); map.getSource('zone').setData({type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[pts]}}); }
 function addRoute(c, color){ routes.push({c:c, color:color}); if(mapReady) map.getSource('routes').setData({type:'FeatureCollection', features:routes.map(function(r){ return {type:'Feature', properties:{color:r.color}, geometry:{type:'LineString', coordinates:r.c}}; })}); }
-function clearGeo2(){ if(!mapReady) return; ['b3d','zone','routes','front'].forEach(function(s){ map.getSource(s).setData(EMPTY); }); }
+function clearGeo2(){ if(!mapReady) return; ['b3d','zone','routes'].forEach(function(s){ if(map.getSource(s)) map.getSource(s).setData(EMPTY); }); }
 
-function opsOpen(title, sub, kpis, btns){
-  $('opsTitle').textContent = title; $('opsSub').textContent = sub;
-  var kp = $('opsKpi'); kp.innerHTML = '';
-  kpis.forEach(function(k){ var d = el('div'); d.appendChild(el('small', null, k[0])); var b = el('b', k[2] ? 'r' : null, k[1]); b.id = 'kpi_'+k[3]; d.appendChild(b); kp.appendChild(d); });
-  var bt = $('opsBtns'); bt.innerHTML = '';
-  btns.forEach(function(b, idx){
-    var x = el('button'); x.appendChild(el('span', null, b[0])); x.appendChild(el('kbd', null, String(idx+1)));
-    x.addEventListener('click', function(ev){ ev.stopPropagation(); ac(); x.classList.add('done'); b[1](); });
-    bt.appendChild(x);
-  });
-  $('opsList').innerHTML = ''; $('opsLog').innerHTML = '';
-  $('ops').classList.add('on');
-}
-function opsClose(){ $('ops').classList.remove('on'); }
+var toastTimer = null;
+function toast(text, ok){ var t = $('toast'); t.textContent = text; t.className = 'toast show'+(ok ? ' ok' : ''); clearTimeout(toastTimer); if(!INSTANT) toastTimer = setTimeout(function(){ t.className = 'toast'; }, 3600); }
 function kpi(id, v){ var e = $('kpi_'+id); if(e) e.textContent = v; }
 function opsLog(text){ var d = el('div'); d.appendChild(el('b', null, fmtTime(new Date()))); d.appendChild(document.createTextNode(text)); var L = $('opsLog'); L.insertBefore(d, L.firstChild); }
 function renderOps(items){
   var L = $('opsList'); L.innerHTML = '';
   items.forEach(function(it){
-    var d = el('div', 'oi'+(it.closed ? ' closed' : ''));
-    d.appendChild(el('span', 'sv '+(it.closed ? 'ok' : 's'+it.sev), it.closed ? 'OK' : SEVL[it.sev]));
+    var d = el('div', 'oi');
+    d.appendChild(el('span', 'sv '+(it.sev===2?'s2':''), it.sev===3?'КРИТ':'ВЫС'));
     d.appendChild(el('span', null, it.text)); d.appendChild(el('span', 'st', it.st)); L.appendChild(d);
   });
 }
-
-// Сценарий: 3D здание EXPO C2
-var bItems = [];
-function bAlive(){ return SL[cur] && SL[cur].id === 'building'; }
 function updCounts(){
   kpi('in', actors.filter(function(a){ return a.kind === 'civ' || a.kind === 'hostage'; }).length);
-  var h = actors.filter(function(a){ return a.kind === 'hostile'; }).length; kpi('thr', h || '0');
+  kpi('thr', actors.filter(function(a){ return a.kind === 'hostile'; }).length);
   kpi('ev', actors.filter(function(a){ return a.kind === 'safe'; }).length);
 }
 function bReport(sev, text, kind, count, t, floor){
-  if(!bAlive()) return;
+  if(!SL[cur] || SL[cur].id !== 'building') return;
   if(kind){
     floors[floor-1].color = kind === 'hostile' ? '#b91c1c' : '#b45309';
     for(var j=0;j<count;j++) addActor(kind, along(t+(j-1)*0.04, (j%2?0.7:-0.7)), fBase(floor)+SLAB);
   }
-  bItems.unshift({sev:sev, text:text, st:'новый', closed:false, kind:kind});
+  bItems.unshift({sev:sev, text:text, st:'новый'});
   renderOps(bItems); updCounts(); updateB3D();
 }
-function bEnter(){
-  clearIncidents(); actors = []; routes = []; floors = []; recon = null; bItems = []; clearGeo2(); PILLAR_M = 8;
-  setBuilding(0); dimCity(true);
-  for(var f=1; f<=FLOORS; f++) floors.push({n:f, color:'#334155'});
-  [[1,4],[2,5],[3,2],[4,3],[5,4]].forEach(function(x){ for(var j=0;j<x[1];j++) addActor('civ', along(0.1+j*0.18, (j%2?0.6:-0.6)), fBase(x[0])+SLAB); });
-  sceneTick = function(){ if(b3dDirty && mapReady){ updateB3D(); b3dDirty = false; } };
-  fly({center:[71.4152,51.0879], zoom:16.1, pitch:62, bearing:-22, duration:3200, curve:1.4}, 2.5);
-  opsOpen('ИНЦИДЕНТ', 'EXPO Павильон C2 · 5 этажей', [['В здании','18',false,'in'],['Угроза','0',true,'thr'],['Эвакуировано','0',false,'ev']], [
-    ['Периметр 200 м', bPerimeter],
-    ['Эвакуация людей', bEvac],
-    ['Группа реагирования', bTeam],
-    ['Скорая 103', bAmb],
-    ['Камеры / дрон', bRecon],
-    ['Оповещение 112', bAlert]
-  ]);
-  later(function(){ bReport(3, 'Угроза / очаг · 2 этаж · ~3', 'hostile', 3, 0.52, 2); }, 900);
-  later(function(){ bReport(3, 'Люди заблокированы · 4 этаж · ~6', 'hostage', 6, 0.58, 4); }, 1800);
-  later(function(){ bReport(2, 'Камера C2-2F подтвердила дым', null, 0, 0.5, 2); }, 2500);
-  if(INSTANT){ bPerimeter(); bEvac(); updateB3D(); }
-}
-function bLeave(){ sceneTick = null; actors = []; floors = []; routes = []; clearGeo2(); dimCity(false); opsClose(); ringOn = false; $('toast').className = 'toast'; }
-function bPerimeter(){ setZone(BLD_C, 260); opsLog('Периметр 260 м · подъезды перекрыты'); }
+function bPerimeter(){ setZone(BLD_C, 250); opsLog('Периметр 250 м · подъезды перекрыты'); }
 function bEvac(){
   var list = actors.filter(function(a){ return a.kind === 'civ'; });
   addRoute([along(0.2), EXIT, ASSEMBLY], '#22c55e');
-  list.forEach(function(a, j){ setKind(a, 'safe'); moveActor(a, jitter(ASSEMBLY, 0.00025, 0.0002), 0, 1800, updCounts); });
-  updCounts(); opsLog('Эвакуация: '+list.length+' чел. -> южный выход'); toast('Эвакуация · '+list.length+' чел. через южный выход', true);
+  list.forEach(function(a){ a.kind = 'safe'; a.color = COL.safe; moveActor(a, jitter(ASSEMBLY, 0.00022, 0.00018), 0, 1400, updCounts); });
+  updCounts(); opsLog('Эвакуация: '+list.length+' чел. → южный выход'); toast('Эвакуация · '+list.length+' чел. через южный выход', true);
 }
-function bTeam(){ var st = dest(EXIT, 210, 80); addRoute([st, EXIT], '#38bdf8'); opsLog('Группа реагирования · 4 ед.'); toast('Группа реагирования выдвинулась', true); }
-function bAmb(){ var st = dest(ASSEMBLY, 250, 320); addRoute([st, ASSEMBLY], '#f8fafc'); opsLog('Скорая 103 · ETA 4 мин'); toast('Скорая 103 направлена · ETA 4 мин', true); }
-function bRecon(){ addActor('drone', dest(BLD_C, 30, 90), 70, {size:6, h:2}); updateB3D(); opsLog('Камеры + дрон: видео в штаб'); }
-function bAlert(){ opsLog('Оповещение 112: радиус 500 м'); toast('Оповещение: радиус 500 м', true); }
+function bTeam(){ addRoute([dest(EXIT, 210, 80), EXIT], '#38bdf8'); opsLog('Расчёт МЧС · 4 ед. выдвинулись'); toast('Расчёт МЧС выдвинулся', true); }
+function bAmb(){ addRoute([dest(ASSEMBLY, 250, 320), ASSEMBLY], '#f8fafc'); opsLog('Скорая 103 · ETA 3 мин 40 с'); toast('Скорая 103 направлена · ETA 3:40', true); }
+function bRecon(){ addActor('drone', dest(BLD_C, 30, 90), 70, {size:6, h:2}); updateB3D(); opsLog('Камеры C2-2F + дрон: видео в штаб'); }
+function bAlert(){ opsLog('Оповещение 112: радиус 500 м'); toast('Оповещение 112: радиус 500 м', true); }
 
-// Сценарий: Dual-Use Тактический контур
-var W_C = [71.42, 51.20], MED = [71.40, 51.145], wItems = [];
-function fl(x){ var i = (x-(W_C[0]-0.16))/0.008; return W_C[1]+0.01+Math.sin(i*0.55)*0.006+Math.sin(i*0.17)*0.007; }
-function frontLine(){ var p = []; for(var i=0;i<=40;i++){ var x = W_C[0]-0.16+i*0.008; p.push([x, fl(x)]); } return p; }
-var WDATA = [
-  {t:'uav', sev:3, dx:-0.05, dy:0.022, h:175, l:'БПЛА ×3 · курс юг'},
-  {t:'explosion', sev:3, dx:0.01, dy:-0.006, l:'Атака · Сектор-2'},
-  {t:'other', sev:3, dx:-0.03, dy:-0.008, l:'Пострадавшие ×2 · эвакуация'},
-  {t:'other', sev:3, dx:0.04, dy:-0.009, l:'Пострадавшие ×3 · эвакуация'},
-  {t:'vehicle', sev:2, dx:0.06, dy:0.025, h:185, l:'Колонна техники · 6 ед.'},
-  {t:'other', sev:2, dx:-0.07, dy:-0.012, l:'РЭБ: подавление связи'},
-  {t:'uav', sev:3, dx:0.03, dy:0.03, h:180, l:'БПЛА ×2 · курс на ТЭЦ'},
-  {t:'other', sev:3, dx:0.00, dy:-0.016, l:'Пострадавшие ×1 · эвакуация'},
-  {t:'fire', sev:2, dx:-0.02, dy:-0.024, l:'Пожар · узел связи'},
-  {t:'uav', sev:3, dx:-0.08, dy:0.018, h:165, l:'БПЛА · курс на подстанцию'}
-];
-function wEnter(){
-  clearIncidents(); routes = []; clearGeo2(); PILLAR_M = 140; wItems = [];
-  if(mapReady) map.getSource('front').setData({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:frontLine()}});
-  fly({center:[W_C[0]-0.022, W_C[1]-0.008], zoom:11.2, pitch:58, bearing:-8, duration:3200, curve:1.5}, 0.5);
-  [-0.08, 0, 0.08].forEach(function(dx, k){ var x = W_C[0]+dx; spawn({typeId:'other', c:[x, fl(x)-0.007], label:'Пост-'+(k+1), own:true}); });
-  spawn({typeId:'other', c:MED, label:'Медпункт', own:true});
-  opsOpen('DUAL-USE · AIR-GAP', 'SHA-256 · Закон РК № 230-VIII', [['Доклады','30',false,'n'],['Критичные','14',true,'c'],['Разбор','0.8 с',false,'t']], [
-    ['Сводка ИИ', function(){ opsLog('Сводка ИИ: 3 БПЛА, 3 точки медэвакуации'); toast('Сводка ИИ: приоритет P1 выделен', true); }],
-    ['Медэвакуация', wMedevac],
-    ['Цели -> ПВО', function(){ opsLog('TAK / CoT 2.0 XML: передано 3 цели'); toast('Цели переданы в TAK / CoT 2.0', true); }],
-    ['Проверка SHA-256', function(){ opsLog('SHA-256 VALID · попытка подмены перехвачена'); toast('SHA-256 VALID · 0 облака', true); }],
-    ['Разведка БПЛА', function(){ opsLog('Свой БПЛА: видеопоток RTSP'); }],
-    ['Ретранслятор', function(){ opsLog('Связь восстановлена'); }]
-  ]);
-  WDATA.forEach(function(d, idx){
-    later(function(){
-      if(!SL[cur] || SL[cur].id !== 'war') return;
-      var x = W_C[0]+d.dx, y = fl(x)+d.dy;
-      var i = spawn({typeId:d.t, c:[x,y], label:d.l, heading:d.h, speed:d.h?35:0, alt:d.t==='uav'?200:null});
-      wItems.push({inc:i, sev:d.sev, text:d.l, st:d.l.indexOf('эвакуация')>=0?'эвакуация':'новый', closed:false});
-      renderOps(wItems);
-    }, 300+idx*280);
+function bEnter(){
+  clearIncidents(); actors = []; routes = []; floors = []; bItems = []; clearGeo2(); PILLAR_M = 8;
+  setBuilding(0); dimCity(true);
+  for(var f=1; f<=FLOORS; f++) floors.push({n:f, color:'#334155'});
+  [[1,4],[2,5],[3,2],[4,3],[5,4]].forEach(function(x){ for(var j=0;j<x[1];j++) addActor('civ', along(0.1+j*0.18, (j%2?0.6:-0.6)), fBase(x[0])+SLAB); });
+  fly({center:[71.4152,51.0879], zoom:16.1, pitch:62, bearing:-22, duration:2600, curve:1.4}, 2.0);
+  var kp = $('opsKpi'); kp.innerHTML = '';
+  [['В здании','18',false,'in'],['Очаг','0',true,'thr'],['Эвакуир.','0',false,'ev']].forEach(function(k){
+    var d = el('div'); d.appendChild(el('small', null, k[0])); var b = el('b', k[2]?'r':null, k[1]); b.id='kpi_'+k[3]; d.appendChild(b); kp.appendChild(d);
   });
-  if(INSTANT){ wMedevac(); }
+  var bt = $('opsBtns'); bt.innerHTML = '';
+  [['Периметр 250 м', bPerimeter],['Эвакуация', bEvac],['Расчёт МЧС', bTeam],['Скорая 103', bAmb],['Камеры / дрон', bRecon],['Оповещение 112', bAlert]].forEach(function(b, idx){
+    var x = el('button'); x.appendChild(el('span', null, b[0])); x.appendChild(el('kbd', null, String(idx+1)));
+    x.addEventListener('click', function(ev){ ev.stopPropagation(); x.classList.add('done'); b[1](); });
+    bt.appendChild(x);
+  });
+  $('opsList').innerHTML = ''; $('opsLog').innerHTML = '';
+  $('ops').classList.add('on');
+  later(function(){ bReport(3, 'Очаг дыма · 2 этаж · электрощит', 'hostile', 3, 0.52, 2); }, 600);
+  later(function(){ bReport(3, 'Заблокированы люди · 4 этаж · ~6', 'hostage', 6, 0.58, 4); }, 1200);
+  later(function(){ bReport(2, 'Камера C2-2F подтвердила дым (94%)', null, 0, 0.5, 2); }, 1800);
+  if(INSTANT){ bPerimeter(); bEvac(); bAmb(); updateB3D(); }
 }
-function wMedevac(){
-  wItems.forEach(function(it){ if(it.text.indexOf('Пострадавшие')>=0) addRoute([it.inc.pos, MED], '#22c55e'); });
-  opsLog('Медэвакуация: 3 маршрута -> Медпункт');
-  toast('Медэвакуация: маршруты построены · SHA-256 VALID', true);
-}
-function wLeave(){ clearIncidents(); routes = []; clearGeo2(); opsClose(); $('toast').className = 'toast'; }
+function bLeave(){ actors = []; floors = []; routes = []; clearGeo2(); dimCity(false); $('ops').classList.remove('on'); $('toast').className = 'toast'; }
 
-// ================== СЦЕНАРИЙ СЛАЙДОВ ==================
-function cityCam(dur){ return {center:[71.402,51.102], zoom:11.2, pitch:56, bearing:-14, duration:dur||4200, curve:1.3}; }
-function bldCam(z, dur){ return {center:BLD_C, zoom:z||16.3, pitch:62, bearing:28, duration:dur||3800, curve:1.5}; }
+function cityCam(dur){ return {center:[71.408,51.104], zoom:11.3, pitch:56, bearing:-14, duration:dur||3600, curve:1.3}; }
+function bldCam(z, dur){ return {center:BLD_C, zoom:z||16.3, pitch:62, bearing:28, duration:dur||3200, curve:1.5}; }
 
 function typeText(id, text, cps, done){
   var e = $(id);
   if(INSTANT){ e.textContent = text; if(done) done(); return; }
   var i = 0; e.textContent = '';
-  (function step(){ if(SL[cur].id !== 'here') return; i++; e.textContent = text.slice(0,i); if(i<text.length) later(step, 1000/cps); else if(done) done(); })();
+  (function step(){ if(SL[cur].id !== 'hook') return; i++; e.textContent = text.slice(0,i); if(i<text.length) later(step, 1000/cps); else if(done) done(); })();
 }
 
+// Строго 12 слайдов (01..12)
 var SL = [
-  {id:'cover', enter:function(){ clearIncidents(); setBuilding(0); PILLAR_M = 60; fly({center:[71.418,51.102], zoom:11.4, pitch:25, bearing:0, duration:1200}, 1.2); }},
-  {id:'city', enter:function(){
-    clearIncidents(); setBuilding(0); PILLAR_M = 75;
-    fly(cityCam(4500), 1.2);
-    THREATS.forEach(function(t,k){ later(function(){ spawn({typeId:t.t, c:t.c, label:t.l, heading:t.h, speed:t.sp, alt:t.t==='uav'?280:null}); }, 400+k*320); });
-  }},
-  {id:'here', frags:2, enter:function(){
-    clearIncidents(); PILLAR_M = 8;
-    fly(bldCam(16.2, 4000), 4);
-    later(raiseBuilding, 1200);
+  {id:'cover', enter:function(){ clearIncidents(); setBuilding(0); PILLAR_M=60; fly({center:[71.418,51.102], zoom:11.4, pitch:28, bearing:0, duration:1200}, 1.2); }},
+  {id:'hook', frags:2, enter:function(){
+    clearIncidents(); PILLAR_M=8;
+    fly(bldCam(16.2, 3400), 3.2);
+    later(raiseBuilding, 900);
   }, frag:[null, function(){
     if(!bldUp) raiseBuilding();
-    typeText('typeTx', '«ЭКСПО павильон С2, второй этаж, сильный дым и двое пострадавших»', 36, function(){
-      var start = dest(BLD_C, 30, 380);
-      spawn({typeId:'fire', c:BLD_C, name:'МВЦ EXPO C2', label:'Пожар · 2 этаж · EXPO C2'});
-      spawn({typeId:'uav', c:start, target:{name:'EXPO', c:BLD_C}, heading:bearing(start, BLD_C), speed:22, alt:120, label:'БПЛА · 120 м · курс на EXPO'});
+    typeText('typeTx', '«ЭКСПО павильон С2, екінші қабат, қатты түтін, двое без сознания!»', 40, function(){
+      spawn({c:BLD_C, label:'Пожар · 2 этаж · EXPO C2', h:48});
     });
-  }, function(){ sTick(); }]},
-  {id:'problem', frags:1, enter:function(){}, frag:[null, function(){ sBoom(); }]},
-  {id:'solution', frags:1, enter:function(){ sOk(); }, frag:[null, function(){ sTick(); }]},
-  {id:'demo', enter:function(){
-    clearIncidents(); setBuilding(0); PILLAR_M = 55;
-    fly({center:[71.418,51.098], zoom:12.1, pitch:52, bearing:-14, duration:2200}, 0);
-    later(function(){ showGrid(true); }, 300);
-    $('demo').classList.add('on');
-    if(INSTANT){
-      handleCommand('БПЛА у подстанции Левобережье, идет на восток', 'голос');
-      handleCommand('MEGA Silk Way, двое пострадавших, нужна скорая 103', 'голос');
-      handleCommand('ЭКСПО павильон С2, второй этаж, сильный дым', 'голос');
-      map.jumpTo({center:[71.416,51.096], zoom:12.2, pitch:54, bearing:-14});
-    }
-  }, leave:function(){ showGrid(false); $('demo').classList.remove('on'); stopRec(); $('toast').className = 'toast'; }},
+  }, function(){}]},
+  {id:'chaos', frags:1, enter:function(){}, frag:[null, function(){}]},
+  {id:'numbers', enter:function(){
+    clearIncidents(); setBuilding(0); PILLAR_M=75;
+    fly(cityCam(3800), 1.0);
+    THREATS.forEach(function(t,k){ later(function(){ spawn({c:t.c, label:t.l, h:t.t==='uav'?240:80}); }, 250+k*240); });
+  }},
+  {id:'offer', frags:1, enter:function(){}, frag:[null, function(){}]},
   {id:'building', enter:bEnter, leave:bLeave},
-  {id:'war', enter:wEnter, leave:wLeave},
-  {id:'how', enter:function(){ setBuilding(0); fly(cityCam(2800), 1.0); }},
+  {id:'ai', enter:function(){ clearIncidents(); setBuilding(0); fly({center:[71.426,51.118], zoom:13.5, pitch:58, bearing:-18, duration:2400, curve:1.3}, 0.9); }},
+  {id:'whynow', enter:function(){}},
   {id:'compare', enter:function(){}},
-  {id:'model', enter:function(){}},
-  {id:'team', enter:function(){ clearIncidents(); PILLAR_M = 8; fly(bldCam(15.9, 3200), 3.5); later(raiseBuilding, 900); }},
-  {id:'final', enter:function(){ clearIncidents(); PILLAR_M = 8; fly({center:BLD_C, zoom:16.4, pitch:66, bearing:115, duration:3000, curve:1.4}, 5); later(raiseBuilding, 600); }}
+  {id:'gov', enter:function(){ fly({center:[71.430,51.126], zoom:13.3, pitch:54, bearing:16, duration:2200, curve:1.3}, 0.8); }},
+  {id:'roadmap', enter:function(){}},
+  {id:'team', enter:function(){ clearIncidents(); PILLAR_M=8; fly({center:[71.4152,51.0879], zoom:16.0, pitch:62, bearing:32, duration:2800, curve:1.4}, 3.2); later(raiseBuilding, 700); }}
 ];
 
-// ================== НАВИГАЦИЯ ==================
 var slideEls = [].slice.call(document.querySelectorAll('.slide'));
 var cur = -1, frag = 0;
 var SHADES = {L:'shL', F:'shF', D:'shD', C:'shC'};
@@ -1061,105 +829,75 @@ function updateProg(){
     spans[i].className = i<cur ? 'done' : (i===cur ? 'cur' : '');
     spans[i].firstChild.style.width = i<cur ? '100%' : (i===cur ? (((frag+1)/((SL[i].frags||0)+1))*100)+'%' : '0');
   }
-  $('pageN').textContent = cur > 0 ? (cur+' / '+(SL.length-1)) : '';
+  $('pageN').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(SL.length).padStart(2,'0');
 }
-function wipe(){ if(INSTANT) return; var w = $('wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
 function go(n){
   if(n<0 || n>=SL.length || n === cur) return;
   var prevEl = cur>=0 ? slideEls[cur] : null;
   if(cur>=0 && SL[cur].leave) SL[cur].leave();
   clearTimers();
-  if(['here','team','final'].indexOf(SL[n].id) < 0){ ringOn = false; if(mapReady) map.setPaintProperty('ring','circle-stroke-opacity', 0); }
+  if(['hook','team'].indexOf(SL[n].id) < 0){ ringOn = false; if(mapReady && map.getLayer('ring')) map.setPaintProperty('ring','circle-stroke-opacity', 0); }
   cur = n; frag = 0;
   var e = slideEls[n];
   e.querySelectorAll('.f').forEach(function(x){ x.classList.remove('show'); });
-  e.querySelectorAll('[data-fh]').forEach(function(x){ x.classList.remove('gone'); });
   if(prevEl){
     prevEl.classList.remove('on');
-    if(!INSTANT){ prevEl.classList.add('out'); setTimeout(function(){ prevEl.classList.remove('out'); }, 440); wipe(); sWhoosh(); }
+    if(!INSTANT){ prevEl.classList.add('out'); setTimeout(function(){ prevEl.classList.remove('out'); }, 360); }
   }
   if(INSTANT) e.classList.add('on');
-  else setTimeout(function(){ if(cur === n) e.classList.add('on'); }, prevEl ? 220 : 0);
+  else setTimeout(function(){ if(cur === n) e.classList.add('on'); }, prevEl ? 180 : 0);
   setShade(e.getAttribute('data-shade'));
-  $('notes').textContent = (e.getAttribute('data-notes') || '');
+  $('notes').textContent = e.getAttribute('data-notes') || '';
   updateProg();
   if(SL[n].enter) SL[n].enter();
 }
 function showFrag(k){
   var e = slideEls[cur];
   e.querySelectorAll('.f[data-f="'+k+'"]').forEach(function(x){ x.classList.add('show'); });
-  e.querySelectorAll('[data-fh="'+k+'"]').forEach(function(x){ x.classList.add('gone'); });
   var fn = SL[cur].frag && SL[cur].frag[k]; if(fn) fn();
   updateProg();
 }
 function next(){ var s = SL[cur]; if(frag < (s.frags||0)){ frag++; showFrag(frag); } else go(cur+1); }
 function prev(){ go(cur-1); }
 
-// Анимация
-var lastT = performance.now(), lastGeo = 0;
+var lastT = performance.now();
 function tick(now){
   var dt = Math.min(0.1, (now-lastT)/1000); lastT = now;
   if(!INSTANT && orbit && mapReady && !map.isMoving()) map.setBearing((map.getBearing()+orbit.speed*dt)%360);
-  var moved = false;
-  if(!INSTANT){
-    incidents.forEach(function(i){
-      if(!i.active || !i.moving) return;
-      var hd = i.heading;
-      if(i.target){ if(distM(i.pos, i.target.c) < 60){ i.moving = false; return; } hd = bearing(i.pos, i.target.c); }
-      i.pos = dest(i.pos, hd, i.speed*dt);
-      if(i.marker) i.marker.setLngLat(i.pos);
-      if(now-i.lastTrack > 700){ i.track.push(i.pos.slice()); i.lastTrack = now; }
-      moved = true;
-    });
+  if(b3dDirty && mapReady){ updateB3D(); b3dDirty = false; }
+  if(ringOn && mapReady && map.getLayer('ring')){
+    var k = INSTANT ? 0.35 : ((now%1800)/1800);
+    map.setPaintProperty('ring','circle-radius', 14+k*110);
+    map.setPaintProperty('ring','circle-stroke-opacity', 0.85*(1-k));
   }
-  if(sceneTick) sceneTick(now, dt);
-  if(ringOn && mapReady){ var k = INSTANT ? 0.35 : ((now%1800)/1800); map.setPaintProperty('ring','circle-radius', 12+k*110); map.setPaintProperty('ring','circle-stroke-opacity', 0.85*(1-k)); }
-  if(mapReady && (moved || dirty) && now-lastGeo > 100){ updateGeo(); lastGeo = now; dirty = false; }
   requestAnimationFrame(tick);
 }
 
-function boot(){
-  ['ЭКСПО павильон С2, сильный дым','MEGA Silk Way, двое пострадавших 103','БПЛА у подстанции Левобережье','Пожар у Байтерека'].forEach(function(c){
-    var ch = el('span', null, c); ch.addEventListener('click', function(){ handleCommand(c, 'текст'); }); $('chips').appendChild(ch);
-  });
-  var input = $('cmd');
-  input.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key === 'Enter'){ e.preventDefault(); handleCommand(input.value, 'текст'); input.value = ''; } });
-  $('micBtn').addEventListener('click', toggleMic);
-  $('demoBtn').addEventListener('click', runDemo);
-  $('resetBtn').addEventListener('click', function(){ clearIncidents(); setParsed('Ожидание...'); });
-  $('demo').addEventListener('click', function(e){ e.stopPropagation(); });
-  $('ops').addEventListener('click', function(e){ e.stopPropagation(); });
-  $('help').addEventListener('click', function(e){ e.stopPropagation(); $('help').classList.remove('on'); });
-  $('stage').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.maplibregl-ctrl')) return; ac(); next(); });
-  document.addEventListener('keydown', function(e){
-    var tag = (document.activeElement && document.activeElement.tagName) || '';
-    if(tag === 'INPUT' || tag === 'SELECT') return;
-    var k = e.key; ac();
-    if(k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); next(); }
-    else if(k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); prev(); }
-    else if(k === 'Home'){ go(0); }
-    else if(k === 'f' || k === 'F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
-    else if(k === 'n' || k === 'N' || k === 'т' || k === 'Т'){ $('notes').classList.toggle('on'); }
-    else if(k === 'h' || k === 'H' || k === '?'){ $('help').classList.toggle('on'); }
-    else if(k === 's' || k === 'S'){ SOUND = !SOUND; }
-    else if(k === 'm' || k === 'M'){ if(SL[cur].id === 'demo') toggleMic(); }
-    else if(k === 'd' || k === 'D'){ if(SL[cur].id === 'demo') runDemo(); }
-    else if(/^[1-6]$/.test(k) && $('ops').classList.contains('on')){ var bb = $('opsBtns').children[parseInt(k,10)-1]; if(bb) bb.click(); }
-    else if(k === 'r' || k === 'R'){ clearIncidents(); }
-  });
-  buildProg(); renderFeed();
-  window.__qyran = {
-    go: go,
-    next: next,
-    showAllFrags: function(){ var s = SL[cur]; for(var f=1; f<=(s.frags||0); f++){ frag = f; showFrag(f); } },
-    setInstant: function(v){ INSTANT = !!v; document.body.classList.toggle('instant', INSTANT); },
-    state: function(){ return {cur:cur, total:SL.length, mapReady:mapReady, isLoaded: map ? map.loaded() : false}; }
-  };
-  initMap();
-  go(0);
-  requestAnimationFrame(tick);
-}
-boot();
+$('ops').addEventListener('click', function(e){ e.stopPropagation(); });
+$('help').addEventListener('click', function(e){ e.stopPropagation(); $('help').classList.remove('on'); });
+$('stage').addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.maplibregl-ctrl')) return; next(); });
+document.addEventListener('keydown', function(e){
+  var k = e.key;
+  if(k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); next(); }
+  else if(k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); prev(); }
+  else if(k === 'Home'){ go(0); }
+  else if(k === 'f' || k === 'F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  else if(k === 'n' || k === 'N' || k === 'т' || k === 'Т'){ $('notes').classList.toggle('on'); }
+  else if(k === 'h' || k === 'H' || k === '?'){ $('help').classList.toggle('on'); }
+  else if(/^[1-6]$/.test(k) && $('ops').classList.contains('on')){ var bb = $('opsBtns').children[parseInt(k,10)-1]; if(bb) bb.click(); }
+});
+
+buildProg();
+window.__qyran = {
+  go: go,
+  next: next,
+  showAllFrags: function(){ var s = SL[cur]; for(var f=1; f<=(s.frags||0); f++){ frag = f; showFrag(f); } },
+  setInstant: function(v){ INSTANT = !!v; document.body.classList.toggle('instant', INSTANT); },
+  state: function(){ return {cur:cur, total:SL.length, mapReady:mapReady, isLoaded: map ? map.loaded() : false}; }
+};
+initMap();
+go(0);
+requestAnimationFrame(tick);
 })();
 </script>
 </body>
